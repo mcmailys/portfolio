@@ -291,37 +291,53 @@ const HomePage = () => {
           <div className="max-w-7xl mx-auto relative">
             <div className="pub-supports-slider-wrapper">
               {/* Slide Content */}
-              <div className="pub-slide-content">
+              <motion.div 
+                key={currentSlide}
+                initial={{ opacity: 0, x: 100 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: -100 }}
+                transition={{ duration: 0.5 }}
+                className="pub-slide-content"
+              >
                 {/* Left side - Text */}
                 <div className="pub-slide-text">
                   <h3 className="text-3xl md:text-5xl font-bold mb-6 text-white">
-                    Tout ce dont vous avez besoin
+                    {pubSlides[currentSlide].title}
                   </h3>
-                  <p className="text-lg md:text-xl text-gray-300 leading-relaxed">
-                    Vos supports imprimés sont le prolongement tangible de votre image de marque.
-                    <br /><br />
-                    Signalétique, flyers, cartes, brochures, bâches, stickers, drapeaux, affichages publicitaires, roll-ups, goodies...
+                  <p className="text-lg md:text-xl text-gray-300 leading-relaxed whitespace-pre-line">
+                    {pubSlides[currentSlide].text}
                   </p>
                 </div>
 
                 {/* Right side - Image */}
                 <div className="pub-slide-image">
                   <img 
-                    src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/u0a85nlh_ISBM%20AUTO%20SITE%20MCMAILYS.png" 
-                    alt="Supports publicitaires ISBM Auto"
+                    src={pubSlides[currentSlide].image}
+                    alt={pubSlides[currentSlide].alt}
                     className="w-full h-auto"
                   />
                 </div>
+              </motion.div>
+
+              {/* Slide Indicators */}
+              <div className="flex justify-center gap-2 mt-6">
+                {pubSlides.map((_, index) => (
+                  <button
+                    key={index}
+                    onClick={() => setCurrentSlide(index)}
+                    className={`slide-indicator ${index === currentSlide ? 'active' : ''}`}
+                  />
+                ))}
               </div>
             </div>
 
             {/* Navigation Buttons */}
-            <button className="slider-nav slider-nav-prev">
+            <button onClick={prevSlide} className="slider-nav slider-nav-prev">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M15 18l-6-6 6-6"/>
               </svg>
             </button>
-            <button className="slider-nav slider-nav-next">
+            <button onClick={nextSlide} className="slider-nav slider-nav-next">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M9 18l6-6-6-6"/>
               </svg>
