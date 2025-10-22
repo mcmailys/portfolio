@@ -400,7 +400,7 @@ const HomePage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/hyfen4t5_mcmailys%20logo%20complet.png" 
               alt="McMailys Logo" 
-              className="h-16 w-auto object-contain opacity-80"
+              className="h-20 md:h-24 w-auto object-contain opacity-80"
             />
             <p className="text-gray-400 text-center">&copy; 2025 Tous droits réservés.</p>
           </div>
