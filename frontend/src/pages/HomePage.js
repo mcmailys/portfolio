@@ -79,7 +79,7 @@ const HomePage = () => {
               <img 
                 src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/8vevp5tb_logo%20secondaire%20mcmailys.png" 
                 alt="McMailys Logo" 
-                className="h-16 md:h-20 w-auto object-contain"
+                className="h-10 md:h-12 w-auto object-contain"
               />
             </Link>
             
