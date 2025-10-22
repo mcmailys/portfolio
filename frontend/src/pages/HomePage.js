@@ -34,6 +34,14 @@ const HomePage = () => {
       image: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/6wveczx3_carte%20de%20fid%C3%A9lit%C3%A9.png",
       alt: "Cartes de visite et fidélité",
       imageSize: "small"
+    },
+    {
+      id: 3,
+      title: "Flyers / Dépliants / Catalogues",
+      text: "Communiquez efficacement avec vos clients grâce à des supports papier percutants. Nos flyers, dépliants et catalogues captent l'attention et transmettent votre message.\n\nFlyers promotionnels, dépliants 2 ou 3 volets, brochures, catalogues produits, menus restaurant, fiches techniques...",
+      image: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/5oiuf7bo_Flyer%20slider.png",
+      alt: "Flyers, dépliants et catalogues",
+      imageSize: "large"
     }
   ];
 
