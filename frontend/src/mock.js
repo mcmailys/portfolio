@@ -22,7 +22,7 @@ export const services = [
   {
     id: 4,
     title: "Audits Marketing",
-    description: "Analyse complète de votre stratégie marketing avec des recommandations concrètes.",
+    description: "Analyse complète de votre stratégie marketing par rapport à la concurrence et fournis des recommandations concrètes.",
     icon: "TrendingUp"
   },
   {
