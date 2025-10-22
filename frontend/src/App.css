@@ -411,6 +411,76 @@ body {
   }
 }
 
+/* Supports Publicitaires Slider */
+.pub-supports-slider {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(240, 238, 165, 0.2);
+  background: rgba(20, 20, 20, 0.6);
+}
+
+.pub-slide {
+  width: 100%;
+  transition: transform 0.5s ease;
+}
+
+.pub-slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 1rem;
+}
+
+/* Slider Navigation Buttons */
+.slider-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(240, 238, 165, 0.1);
+  border: 2px solid rgba(240, 238, 165, 0.3);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neon-glow);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.slider-nav:hover {
+  background: rgba(240, 238, 165, 0.2);
+  border-color: var(--neon-glow);
+  box-shadow: 0 0 20px rgba(240, 238, 165, 0.4);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.slider-nav-prev {
+  left: 1rem;
+}
+
+.slider-nav-next {
+  right: 1rem;
+}
+
+@media (max-width: 768px) {
+  .slider-nav {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .slider-nav-prev {
+    left: 0.5rem;
+  }
+  
+  .slider-nav-next {
+    right: 0.5rem;
+  }
+}
+
 /* Hero Video Section */
 .hero-video-section {
   position: relative;
