@@ -412,24 +412,65 @@ body {
 }
 
 /* Supports Publicitaires Slider */
-.pub-supports-slider {
+.pub-supports-slider-wrapper {
   position: relative;
   overflow: hidden;
   border-radius: 1rem;
   border: 1px solid rgba(240, 238, 165, 0.2);
-  background: rgba(20, 20, 20, 0.6);
+  background: #000000;
+  padding: 3rem;
 }
 
-.pub-slide {
-  width: 100%;
-  transition: transform 0.5s ease;
+.pub-slide-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+  min-height: 500px;
 }
 
-.pub-slide img {
+.pub-slide-text {
+  padding-right: 2rem;
+}
+
+.pub-slide-text h3 {
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.pub-slide-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pub-slide-image img {
   width: 100%;
   height: auto;
-  display: block;
-  border-radius: 1rem;
+  max-width: 600px;
+  object-fit: contain;
+}
+
+/* Responsive for slider */
+@media (max-width: 1024px) {
+  .pub-supports-slider-wrapper {
+    padding: 2rem;
+  }
+  
+  .pub-slide-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    min-height: auto;
+  }
+  
+  .pub-slide-text {
+    padding-right: 0;
+    text-align: center;
+  }
+  
+  .pub-slide-text h3 {
+    font-size: 2rem;
+  }
 }
 
 /* Slider Navigation Buttons */
