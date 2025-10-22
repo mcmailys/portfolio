@@ -16,6 +16,16 @@ const HomePage = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("Tous");
 
+  // Force video autoplay on mobile
+  useEffect(() => {
+    const video = document.querySelector('.hero-video');
+    if (video) {
+      video.play().catch(err => {
+        console.log('Video autoplay failed:', err);
+      });
+    }
+  }, []);
+
   const categories = ["Tous", ...new Set(portfolioItems.map(item => item.category))];
   
   const filteredPortfolio = selectedCategory === "Tous" 
