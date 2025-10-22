@@ -259,7 +259,6 @@ const HomePage = () => {
             className="text-center mb-12"
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-4 neon-text">Supports Publicitaires</h2>
-            <p className="text-gray-400 text-lg">Tous les supports dont votre entreprise a besoin</p>
           </motion.div>
 
           <div className="max-w-7xl mx-auto relative">
