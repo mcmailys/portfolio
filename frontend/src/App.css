@@ -508,6 +508,28 @@ body {
   right: 1.5rem;
 }
 
+/* Slide Indicators */
+.slide-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(240, 238, 165, 0.4);
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.slide-indicator:hover {
+  border-color: var(--neon-glow);
+  background: rgba(240, 238, 165, 0.3);
+}
+
+.slide-indicator.active {
+  background: var(--neon-glow);
+  border-color: var(--neon-glow);
+  box-shadow: 0 0 10px rgba(240, 238, 165, 0.5);
+}
+
 @media (max-width: 768px) {
   .slider-nav {
     width: 40px;
