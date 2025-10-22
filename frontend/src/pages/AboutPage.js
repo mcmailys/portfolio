@@ -184,7 +184,7 @@ const AboutPage = () => {
             <img 
               src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/8vevp5tb_logo%20secondaire%20mcmailys.png" 
               alt="McMailys Logo" 
-              className="h-20 md:h-24 w-auto object-contain opacity-80"
+              className="h-14 md:h-16 w-auto object-contain opacity-80"
             />
             <p className="text-gray-400 text-center">&copy; 2025 Tous droits réservés.</p>
           </div>
