@@ -16,7 +16,7 @@ export const services = [
   {
     id: 3,
     title: "Services d'Impression",
-    description: "Design d'impression professionnel pour cartes de visite, brochures, bannières et plus.",
+    description: "Conception et production de tous les supports imprimés dont votre entreprise a besoin pour se démarquer.",
     icon: "Printer"
   },
   {
