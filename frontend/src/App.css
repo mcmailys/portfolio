@@ -382,9 +382,9 @@ body {
   transition: all 0.3s ease;
 }
 
-.image-placeholder-wrapper:hover {
-  border-color: rgba(240, 238, 165, 0.4);
-  box-shadow: 0 20px 60px rgba(240, 238, 165, 0.15);
+.image-placeholder-wrapper.cursor-pointer:hover {
+  border-color: rgba(240, 238, 165, 0.5);
+  box-shadow: 0 20px 60px rgba(240, 238, 165, 0.25);
   transform: translateY(-5px);
 }
 
@@ -392,8 +392,8 @@ body {
   transition: transform 0.5s ease;
 }
 
-.image-placeholder-wrapper:hover img {
-  transform: scale(1.02);
+.image-placeholder-wrapper.cursor-pointer:hover img {
+  transform: scale(1.03);
 }
 
 /* Responsive adjustments for banner */
