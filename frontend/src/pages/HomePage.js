@@ -398,7 +398,7 @@ const HomePage = () => {
         <div className="container mx-auto">
           <div className="flex flex-col items-center gap-6">
             <img 
-              src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/hyfen4t5_mcmailys%20logo%20complet.png" 
+              src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/8vevp5tb_logo%20secondaire%20mcmailys.png" 
               alt="McMailys Logo" 
               className="h-20 md:h-24 w-auto object-contain opacity-80"
             />
