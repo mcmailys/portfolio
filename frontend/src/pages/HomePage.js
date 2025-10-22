@@ -268,7 +268,7 @@ const HomePage = () => {
             className="text-center mb-16"
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-4 neon-text">Ils Me Font Confiance</h2>
-            <p className="text-gray-400 text-lg">Fier de travailler avec des marques incroyables</p>
+            <p className="text-gray-400 text-lg">Fière de travailler avec des marques incroyables</p>
           </motion.div>
 
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8 items-center max-w-7xl mx-auto justify-items-center">
