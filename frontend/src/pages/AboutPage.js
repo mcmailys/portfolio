@@ -45,9 +45,9 @@ const AboutPage = () => {
           <div className="flex items-center justify-between">
             <Link to="/" className="flex items-center hover-glow transition-all duration-300">
               <img 
-                src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/39csihrp_MCMAILYS%20sigle-15.png" 
-                alt="Logo" 
-                className="h-12 w-12 object-contain"
+                src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/hyfen4t5_mcmailys%20logo%20complet.png" 
+                alt="McMailys Logo" 
+                className="h-12 w-auto object-contain"
               />
             </Link>
             <Link to="/" className="nav-link flex items-center gap-2">
