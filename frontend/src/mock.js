@@ -113,7 +113,10 @@ export const clientLogos = [
   { id: 5, name: "Le Palma", logo: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/v1qokabz_LE%20PALMA-8.png" },
   { id: 6, name: "MI Propulse", logo: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/tvchu4yx_image.png" },
   { id: 7, name: "Istanbul Night", logo: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/yfw8fan3_image.png" },
-  { id: 8, name: "Luxury Spa", logo: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/pfetgkry_image.png" }
+  { id: 8, name: "Luxury Spa", logo: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/pfetgkry_image.png" },
+  { id: 9, name: "Best Body", logo: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/2rafapkf_best%20body%202.png" },
+  { id: 10, name: "Blabla", logo: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/300gwvm6_Blabla%20Logo.png" },
+  { id: 11, name: "BJJ", logo: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/vxo8ihbs_Logo%20BJJ%20FOND%20TRANSP.avif" }
 ];
 
 export const testimonials = [
