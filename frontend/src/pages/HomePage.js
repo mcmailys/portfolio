@@ -90,7 +90,9 @@ const HomePage = () => {
             loop 
             muted 
             playsInline
+            preload="auto"
             className="hero-video"
+            webkit-playsinline="true"
           >
             <source src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/ity5x2j3_169%20logo%20reveal%20mcmailys.mp4" type="video/mp4" />
             Your browser does not support the video tag.
