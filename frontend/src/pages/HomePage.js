@@ -398,9 +398,9 @@ const HomePage = () => {
         <div className="container mx-auto">
           <div className="flex flex-col items-center gap-6">
             <img 
-              src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/39csihrp_MCMAILYS%20sigle-15.png" 
-              alt="Logo" 
-              className="h-16 w-16 object-contain opacity-80"
+              src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/hyfen4t5_mcmailys%20logo%20complet.png" 
+              alt="McMailys Logo" 
+              className="h-16 w-auto object-contain opacity-80"
             />
             <p className="text-gray-400 text-center">&copy; 2025 Tous droits réservés.</p>
           </div>
