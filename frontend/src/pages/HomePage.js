@@ -20,10 +20,41 @@ const HomePage = () => {
   useEffect(() => {
     const video = document.querySelector('.hero-video');
     if (video) {
-      video.play().catch(err => {
-        console.log('Video autoplay failed:', err);
-      });
+      // Set attributes directly
+      video.setAttribute('muted', '');
+      video.muted = true;
+      video.setAttribute('playsinline', '');
+      video.setAttribute('webkit-playsinline', '');
+      video.autoplay = true;
+      
+      // Try to play
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise.catch(err => {
+          console.log('Video autoplay failed, retrying...', err);
+          // Retry after a short delay
+          setTimeout(() => {
+            video.play().catch(e => console.log('Retry failed:', e));
+          }, 500);
+        });
+      }
     }
+
+    // Also try on user interaction
+    const enableAutoplay = () => {
+      const video = document.querySelector('.hero-video');
+      if (video && video.paused) {
+        video.play().catch(err => console.log('Play on interaction failed:', err));
+      }
+    };
+
+    document.addEventListener('touchstart', enableAutoplay, { once: true });
+    document.addEventListener('click', enableAutoplay, { once: true });
+
+    return () => {
+      document.removeEventListener('touchstart', enableAutoplay);
+      document.removeEventListener('click', enableAutoplay);
+    };
   }, []);
 
   const categories = ["Tous", ...new Set(portfolioItems.map(item => item.category))];
