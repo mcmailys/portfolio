@@ -249,6 +249,46 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* Supports Publicitaires Slider */}
+      <section className="py-20 px-6 bg-darker">
+        <div className="container mx-auto">
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-center mb-12"
+          >
+            <h2 className="text-4xl md:text-5xl font-bold mb-4 neon-text">Supports Publicitaires</h2>
+            <p className="text-gray-400 text-lg">Tous les supports dont votre entreprise a besoin</p>
+          </motion.div>
+
+          <div className="max-w-6xl mx-auto relative">
+            <div className="pub-supports-slider">
+              {/* Première slide */}
+              <div className="pub-slide">
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/2hncgp42_image.png" 
+                  alt="Supports publicitaires"
+                  className="w-full h-auto rounded-2xl"
+                />
+              </div>
+            </div>
+
+            {/* Navigation Buttons */}
+            <button className="slider-nav slider-nav-prev">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M15 18l-6-6 6-6"/>
+              </svg>
+            </button>
+            <button className="slider-nav slider-nav-next">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M9 18l6-6-6-6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
       {/* Portfolio Section */}
       <section id="portfolio" className="py-20 px-6">
         <div className="container mx-auto">
