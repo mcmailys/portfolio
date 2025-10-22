@@ -262,15 +262,30 @@ const HomePage = () => {
             <p className="text-gray-400 text-lg">Tous les supports dont votre entreprise a besoin</p>
           </motion.div>
 
-          <div className="max-w-6xl mx-auto relative">
-            <div className="pub-supports-slider">
-              {/* Première slide */}
-              <div className="pub-slide">
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/2hncgp42_image.png" 
-                  alt="Supports publicitaires"
-                  className="w-full h-auto rounded-2xl"
-                />
+          <div className="max-w-7xl mx-auto relative">
+            <div className="pub-supports-slider-wrapper">
+              {/* Slide Content */}
+              <div className="pub-slide-content">
+                {/* Left side - Text */}
+                <div className="pub-slide-text">
+                  <h3 className="text-3xl md:text-5xl font-bold mb-6 text-white">
+                    Tout ce dont vous avez besoin
+                  </h3>
+                  <p className="text-lg md:text-xl text-gray-300 leading-relaxed">
+                    Vos supports imprimés sont le prolongement tangible de votre image de marque.
+                    <br /><br />
+                    Signalétique, flyers, cartes, brochures, bâches, stickers, drapeaux, affichages publicitaires, roll-ups, goodies...
+                  </p>
+                </div>
+
+                {/* Right side - Image */}
+                <div className="pub-slide-image">
+                  <img 
+                    src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/u0a85nlh_ISBM%20AUTO%20SITE%20MCMAILYS.png" 
+                    alt="Supports publicitaires ISBM Auto"
+                    className="w-full h-auto"
+                  />
+                </div>
               </div>
             </div>
 
