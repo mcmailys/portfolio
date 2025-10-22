@@ -31,7 +31,7 @@ const HomePage = () => {
       id: 2,
       title: "Cartes de visite/fidélité",
       text: "Des cartes professionnelles qui marquent les esprits. Design unique et impression de qualité pour véhiculer votre image de marque.\n\nCartes de visite classiques, cartes de fidélité personnalisées, cartes à tampon, formats spéciaux...",
-      image: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/vdjwk8j7_carte%20de%20fid%C3%A9lit%C3%A9.png",
+      image: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/4k5irokm_carte%20de%20fid%C3%A9lit%C3%A9.png",
       alt: "Cartes de visite et fidélité",
       imageSize: "small"
     }
