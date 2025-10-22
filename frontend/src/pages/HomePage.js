@@ -15,6 +15,33 @@ const iconMap = {
 const HomePage = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("Tous");
+  const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Slides data
+  const pubSlides = [
+    {
+      id: 1,
+      title: "Tout ce dont vous avez besoin",
+      text: "Vos supports imprimés sont le prolongement tangible de votre image de marque.\n\nSignalétique, flyers, cartes, brochures, bâches, stickers, drapeaux, affichages publicitaires, roll-ups, goodies...",
+      image: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/u0a85nlh_ISBM%20AUTO%20SITE%20MCMAILYS.png",
+      alt: "Supports publicitaires ISBM Auto"
+    },
+    {
+      id: 2,
+      title: "Cartes de visite/fidélité",
+      text: "Des cartes professionnelles qui marquent les esprits. Design unique et impression de qualité pour véhiculer votre image de marque.\n\nCartes de visite classiques, cartes de fidélité personnalisées, cartes à tampon, formats spéciaux...",
+      image: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/vdjwk8j7_carte%20de%20fid%C3%A9lit%C3%A9.png",
+      alt: "Cartes de visite et fidélité"
+    }
+  ];
+
+  const nextSlide = () => {
+    setCurrentSlide((prev) => (prev + 1) % pubSlides.length);
+  };
+
+  const prevSlide = () => {
+    setCurrentSlide((prev) => (prev - 1 + pubSlides.length) % pubSlides.length);
+  };
 
   // Force video autoplay on mobile
   useEffect(() => {
