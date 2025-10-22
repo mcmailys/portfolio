@@ -455,7 +455,7 @@ body {
 /* Responsive for slider */
 @media (max-width: 1024px) {
   .pub-supports-slider-wrapper {
-    padding: 2rem;
+    padding: 2rem 3rem;
   }
   
   .pub-slide-content {
