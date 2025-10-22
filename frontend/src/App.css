@@ -447,8 +447,9 @@ body {
 .pub-slide-image img {
   width: 100%;
   height: auto;
-  max-width: 600px;
+  max-width: 800px;
   object-fit: contain;
+  transform: scale(1.1);
 }
 
 /* Responsive for slider */
