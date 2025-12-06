@@ -50,6 +50,14 @@ const HomePage = () => {
       image: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/kq84qtqa_slider%207%20option%202.png",
       alt: "Panneaux publicitaires et adhésifs",
       imageSize: "medium"
+    },
+    {
+      id: 5,
+      title: "Véhicules & Drapeaux Publicitaires",
+      text: "Transformez vos véhicules en supports publicitaires mobiles et installez des drapeaux pour attirer l'attention. Une visibilité maximale partout où vous allez.\n\nAdhésifs véhicule (camions, voitures, utilitaires), covering total ou partiel, magnétiques véhicule, drapeaux publicitaires, oriflammes, beach flags, roll-ups, kakémonos, stop trottoirs...",
+      image: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/c3qgmb5f_slider%20camion%20drapeaux.png",
+      alt: "Adhésifs véhicules et drapeaux publicitaires",
+      imageSize: "large"
     }
   ];
 
