@@ -58,6 +58,14 @@ const HomePage = () => {
       image: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/c3qgmb5f_slider%20camion%20drapeaux.png",
       alt: "Adhésifs véhicules et drapeaux publicitaires",
       imageSize: "large"
+    },
+    {
+      id: 6,
+      title: "Spécial Restauration",
+      text: "Sublimez l'expérience client de votre restaurant avec des supports entièrement personnalisés aux couleurs de votre marque. Du menu à l'emballage, tout pour marquer les esprits.\n\nMenus restaurant, cartes des vins, sets de table personnalisés, emballages alimentaires (boîtes, gobelets, sachets), badges \"RESTAURATION\", affichages muraux, stickers décoratifs, chevalets de table...",
+      image: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/wb8k7me4_slider%208%20restauration.png",
+      alt: "Supports personnalisés restauration",
+      imageSize: "large"
     }
   ];
 
