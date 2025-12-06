@@ -333,17 +333,14 @@ const HomePage = () => {
                 transition={{ duration: 0.5 }}
                 className="pub-slide-content"
               >
-                {/* Left side - Text */}
-                <div className="pub-slide-text">
-                  <h3 className="text-3xl md:text-5xl font-bold mb-6 text-white">
+                {/* Title */}
+                <div className="pub-slide-title">
+                  <h3 className="text-3xl md:text-5xl font-bold mb-6 md:mb-6 text-white">
                     {pubSlides[currentSlide].title}
                   </h3>
-                  <p className="text-lg md:text-xl text-gray-300 leading-relaxed whitespace-pre-line">
-                    {pubSlides[currentSlide].text}
-                  </p>
                 </div>
 
-                {/* Right side - Image */}
+                {/* Image */}
                 <div className={`pub-slide-image ${
                   pubSlides[currentSlide].imageSize === 'small' ? 'image-small' : 
                   pubSlides[currentSlide].imageSize === 'medium' ? 'image-medium' : ''
@@ -353,6 +350,13 @@ const HomePage = () => {
                     alt={pubSlides[currentSlide].alt}
                     className="w-full h-auto"
                   />
+                </div>
+
+                {/* Description */}
+                <div className="pub-slide-description">
+                  <p className="text-lg md:text-xl text-gray-300 leading-relaxed whitespace-pre-line">
+                    {pubSlides[currentSlide].text}
+                  </p>
                 </div>
               </motion.div>
 
