@@ -62,9 +62,17 @@ const HomePage = () => {
     {
       id: 6,
       title: "Spécial Restauration",
-      text: "Sublimez l'expérience client de votre restaurant avec des supports entièrement personnalisés aux couleurs de votre marque. Du menu à l'emballage, tout pour marquer les esprits.\n\nMenus restaurant, cartes des vins, sets de table personnalisés, emballages alimentaires (boîtes, gobelets, sachets), badges \"RESTAURATION\", affichages muraux, stickers décoratifs, chevalets de table...",
+      text: "Sublimez l'expérience client de votre restaurant avec des supports entièrement personnalisés aux couleurs de votre marque. Du menu à l'emballage, tout pour marquer les esprits.\n\nMenus restaurant, sets de table personnalisés, emballages alimentaires, affichages muraux, stickers décoratifs, chevalets de table...",
       image: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/wb8k7me4_slider%208%20restauration.png",
       alt: "Supports personnalisés restauration",
+      imageSize: "large"
+    },
+    {
+      id: 7,
+      title: "Textile & Goodies Personnalisés",
+      text: "Renforcez votre identité visuelle avec des textiles et goodies aux couleurs de votre enseigne. Parfait pour vos équipes, vos événements ou offrir à vos clients.\n\nT-shirts, polos, sweats, casquettes, tabliers, mugs, gourdes, sacs tote bag, clés USB, stylos, carnets, parapluies, porte-clés, badges, bracelets événementiels...",
+      image: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/yoe8eao7_Goodies%20slider.png",
+      alt: "Textile et goodies personnalisés",
       imageSize: "large"
     }
   ];
