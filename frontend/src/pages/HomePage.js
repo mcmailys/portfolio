@@ -41,7 +41,15 @@ const HomePage = () => {
       text: "Communiquez efficacement avec vos clients grâce à des supports papier percutants. Nos flyers, dépliants et catalogues captent l'attention et transmettent votre message.\n\nFlyers promotionnels, dépliants 2 ou 3 volets, brochures, catalogues produits, menus restaurant, fiches techniques...",
       image: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/5oiuf7bo_Flyer%20slider.png",
       alt: "Flyers, dépliants et catalogues",
-      imageSize: "large"
+      imageSize: "medium"
+    },
+    {
+      id: 4,
+      title: "Panneaux Publicitaires & Adhésifs",
+      text: "Renforcez l'image de marque de votre commerce avec des panneaux publicitaires et adhésifs de toute taille. De la vitrine au panneau extérieur, nous créons des supports qui attirent l'œil.\n\nEnseignes lumineuses, panneaux PVC, adhésifs vitrine, stickers muraux, bâches publicitaires, totems, panneaux directionnels...",
+      image: "https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/kq84qtqa_slider%207%20option%202.png",
+      alt: "Panneaux publicitaires et adhésifs",
+      imageSize: "medium"
     }
   ];
 
