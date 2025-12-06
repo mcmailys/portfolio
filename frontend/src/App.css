@@ -457,6 +457,11 @@ body {
   transform: scale(1);
 }
 
+.pub-slide-image.image-medium img {
+  max-width: 800px;
+  transform: scale(1.1);
+}
+
 /* Responsive for slider */
 @media (max-width: 1024px) {
   .pub-supports-slider-wrapper {
