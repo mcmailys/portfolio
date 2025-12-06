@@ -328,7 +328,10 @@ const HomePage = () => {
                 </div>
 
                 {/* Right side - Image */}
-                <div className={`pub-slide-image ${pubSlides[currentSlide].imageSize === 'small' ? 'image-small' : ''}`}>
+                <div className={`pub-slide-image ${
+                  pubSlides[currentSlide].imageSize === 'small' ? 'image-small' : 
+                  pubSlides[currentSlide].imageSize === 'medium' ? 'image-medium' : ''
+                }`}>
                   <img 
                     src={pubSlides[currentSlide].image}
                     alt={pubSlides[currentSlide].alt}
