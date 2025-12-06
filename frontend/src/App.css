@@ -465,11 +465,12 @@ body {
 /* Responsive for slider */
 @media (max-width: 1024px) {
   .pub-supports-slider-wrapper {
-    padding: 2rem 3rem;
+    padding: 2rem 1.5rem;
   }
   
   .pub-slide-content {
-    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 2rem;
     min-height: auto;
   }
@@ -477,10 +478,26 @@ body {
   .pub-slide-text {
     padding-right: 0;
     text-align: center;
+    order: 1;
   }
   
   .pub-slide-text h3 {
     font-size: 2rem;
+    order: 1;
+  }
+  
+  .pub-slide-text p {
+    order: 3;
+  }
+  
+  .pub-slide-image {
+    order: 2;
+  }
+  
+  /* Agrandir les images sur mobile */
+  .pub-slide-image img {
+    max-width: 100% !important;
+    transform: scale(1) !important;
   }
 }
 
