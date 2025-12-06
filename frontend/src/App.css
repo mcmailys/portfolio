@@ -424,18 +424,27 @@ body {
 .pub-slide-content {
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
+  grid-template-areas: 
+    "title image"
+    "description image";
   gap: 2rem;
   align-items: center;
   min-height: 500px;
 }
 
-.pub-slide-text {
+.pub-slide-title {
+  grid-area: title;
   padding-right: 1rem;
 }
 
-.pub-slide-text h3 {
+.pub-slide-title h3 {
   line-height: 1.2;
   font-weight: 700;
+}
+
+.pub-slide-description {
+  grid-area: description;
+  padding-right: 1rem;
 }
 
 .pub-slide-image {
