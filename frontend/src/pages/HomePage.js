@@ -221,13 +221,14 @@ const HomePage = () => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <h1 className="text-5xl md:text-7xl font-bold mb-6 neon-text">
-                Design Créatif
-                <br />
-                <span className="text-gradient">Qui Se Démarque</span>
+              <h1 className="text-6xl md:text-8xl font-bold mb-4 neon-text uppercase">
+                MCMAILYS
               </h1>
-              <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
-                Supports digitaux et print • Design Graphique • Stratégie de Marque • Audit de Site et Réseaux Sociaux
+              <h2 className="text-2xl md:text-3xl font-semibold mb-6 text-neon-glow">
+                Services en marketing digital et communication
+              </h2>
+              <p className="text-lg md:text-xl text-gray-300 mb-8 max-w-4xl mx-auto leading-relaxed">
+                Accompagnement stratégique, création de contenu web et print, design graphique, gestion et audit des réseaux sociaux, création, audit et optimisation de site internet, conseils en visibilité, gestion de la présence en ligne, image de marque et identité graphique.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="#portfolio" className="btn-neon">
