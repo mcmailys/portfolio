@@ -322,11 +322,11 @@ const HomePage = () => {
                   loading="eager"
                 />
                 {/* CTA Button Overlay - Clickable */}
-                <Link to="/about" className="absolute bottom-[12%] right-[25%] w-auto">
+                <Link to="/about" className="absolute bottom-[12%] left-[55%] w-auto">
                   <img 
                     src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/b3u756so_bouton%20flyer.png" 
                     alt="Je veux un flyer"
-                    className="h-24 w-auto hover:scale-110 transition-transform duration-300 cursor-pointer"
+                    className="h-32 w-auto hover:scale-110 transition-transform duration-300 cursor-pointer"
                   />
                 </Link>
               </div>
