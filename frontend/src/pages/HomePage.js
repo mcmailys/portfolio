@@ -305,7 +305,7 @@ const HomePage = () => {
                   <img 
                     src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/b3u756so_bouton%20flyer.png" 
                     alt="Je veux un flyer"
-                    className="h-20 w-auto hover:scale-110 transition-transform duration-300 cursor-pointer"
+                    className="h-28 w-auto hover:scale-110 transition-transform duration-300 cursor-pointer"
                   />
                 </Link>
               </div>
