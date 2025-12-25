@@ -593,6 +593,19 @@ body {
   justify-content: center;
 }
 
+/* Hero description responsive */
+.hero-description {
+  font-size: 1.25rem;
+  line-height: 1.75rem;
+}
+
+@media (max-width: 768px) {
+  .hero-description {
+    font-size: 0.875rem;
+    line-height: 1.5rem;
+  }
+}
+
 .hero-video-wrapper {
   position: absolute;
   top: 0;
