@@ -462,13 +462,13 @@ body {
 }
 
 .pub-slide-image.image-small img {
-  max-width: 500px;
-  transform: scale(1);
+  max-width: 350px;
+  transform: scale(0.9);
 }
 
 .pub-slide-image.image-medium img {
-  max-width: 800px;
-  transform: scale(1.1);
+  max-width: 550px;
+  transform: scale(0.95);
 }
 
 /* Responsive for slider */
