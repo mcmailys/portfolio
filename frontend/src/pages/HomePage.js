@@ -227,8 +227,8 @@ const HomePage = () => {
               <h2 className="text-2xl md:text-3xl font-semibold mb-6 text-neon-glow">
                 Services en marketing digital et communication
               </h2>
-              <p className="text-lg md:text-xl text-gray-300 mb-8 max-w-4xl mx-auto leading-relaxed">
-                Accompagnement stratégique, création de contenu web et print, design graphique, gestion et audit des réseaux sociaux, création, audit et optimisation de site internet, conseils en visibilité, gestion de la présence en ligne, image de marque et identité graphique.
+              <p className="hero-description text-lg md:text-xl text-gray-300 mb-8 max-w-4xl mx-auto leading-relaxed">
+                Accompagnement stratégique, création de contenu web et print, design graphique, gestion et audit des réseaux sociaux, création, audit et optimisation de site internet, conseils en visibilité, gestion de la présence en ligne, image de marque.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <a href="#portfolio" className="btn-neon">
