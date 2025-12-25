@@ -290,47 +290,47 @@ const HomePage = () => {
             transition={{ duration: 0.6 }}
             className="w-full md:max-w-[90%] lg:max-w-[80%] mx-auto"
           >
-            {/* Mobile Image - Clickable */}
-            <Link to="/about" className="block md:hidden relative">
-              <div className="image-placeholder-wrapper cursor-pointer relative">
+            {/* Mobile Image */}
+            <div className="block md:hidden relative">
+              <div className="image-placeholder-wrapper relative">
                 <img 
                   src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/skzaaylm_mobile%20version.png?v=2" 
-                  alt="Vos flyers digitaux - Contactez-nous" 
+                  alt="Vos flyers digitaux" 
                   className="w-full h-auto"
                   style={{ objectFit: 'contain' }}
                   loading="eager"
                 />
-                {/* CTA Button Overlay */}
-                <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 w-auto">
+                {/* CTA Button Overlay - Clickable */}
+                <Link to="/about" className="absolute bottom-8 left-1/2 transform -translate-x-1/2 w-auto">
                   <img 
                     src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/b3u756so_bouton%20flyer.png" 
                     alt="Je veux un flyer"
-                    className="h-12 w-auto hover:scale-105 transition-transform duration-300"
+                    className="h-14 w-auto hover:scale-110 transition-transform duration-300 cursor-pointer"
                   />
-                </div>
+                </Link>
               </div>
-            </Link>
+            </div>
             
-            {/* Desktop/Tablet Image - Clickable */}
-            <Link to="/about" className="hidden md:block relative">
-              <div className="image-placeholder-wrapper cursor-pointer relative">
+            {/* Desktop/Tablet Image */}
+            <div className="hidden md:block relative">
+              <div className="image-placeholder-wrapper relative">
                 <img 
                   src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/gmwmoriy_image%20site%20flyers.png?v=1" 
-                  alt="Vos flyers digitaux - Contactez-nous" 
+                  alt="Vos flyers digitaux" 
                   className="w-full h-auto rounded-2xl shadow-2xl"
                   style={{ objectFit: 'contain' }}
                   loading="eager"
                 />
-                {/* CTA Button Overlay */}
-                <div className="absolute bottom-12 left-1/2 transform -translate-x-1/2 w-auto">
+                {/* CTA Button Overlay - Clickable */}
+                <Link to="/about" className="absolute bottom-[15%] left-[30%] w-auto">
                   <img 
                     src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/b3u756so_bouton%20flyer.png" 
                     alt="Je veux un flyer"
-                    className="h-16 w-auto hover:scale-110 transition-transform duration-300"
+                    className="h-20 w-auto hover:scale-110 transition-transform duration-300 cursor-pointer"
                   />
-                </div>
+                </Link>
               </div>
-            </Link>
+            </div>
           </motion.div>
         </div>
       </section>
