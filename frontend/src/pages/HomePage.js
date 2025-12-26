@@ -434,31 +434,32 @@ const HomePage = () => {
             </div>
           </motion.div>
 
-          <Masonry
-            breakpointCols={breakpointColumns}
-            className="masonry-grid"
-            columnClassName="masonry-column"
-          >
-            {filteredPortfolio.map((item, index) => (
-              <motion.div
-                key={item.id}
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                className="portfolio-item"
-              >
-                <div className="portfolio-image-wrapper">
-                  <img src={item.image} alt={item.title} className="portfolio-image" />
-                  <div className="portfolio-overlay">
-                    <h3 className="text-xl font-bold mb-2">{item.title}</h3>
-                    <p className="text-sm text-gray-300 mb-3">{item.description}</p>
-                    <span className="category-tag">{item.category}</span>
+          <div className="portfolio-bento-grid">
+            {filteredPortfolio.map((item, index) => {
+              const bentoClass = index === 0 ? 'portfolio-bento-large' : 
+                                 index === 3 ? 'portfolio-bento-wide' : 
+                                 index === 4 ? 'portfolio-bento-tall' : '';
+              return (
+                <motion.div
+                  key={item.id}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.05 }}
+                  className={`portfolio-bento-item ${bentoClass}`}
+                >
+                  <div className="portfolio-bento-image-wrapper">
+                    <img src={item.image} alt={item.title} className="portfolio-bento-image" />
+                    <div className="portfolio-bento-overlay">
+                      <h3 className="text-lg md:text-xl font-bold mb-2">{item.title}</h3>
+                      <p className="text-sm text-gray-300 mb-3">{item.description}</p>
+                      <span className="category-tag">{item.category}</span>
+                    </div>
                   </div>
-                </div>
-              </motion.div>
-            ))}
-          </Masonry>
+                </motion.div>
+              );
+            })}
+          </div>
         </div>
       </section>
 
