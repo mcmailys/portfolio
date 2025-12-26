@@ -436,15 +436,16 @@ const HomePage = () => {
 
           <div className="portfolio-bento-grid">
             {filteredPortfolio.map((item, index) => {
-              // Grid: 3 columns
-              // Row 1: Large (2x2) + 1 normal = 3 cols
-              // Row 2: same large continues + 1 normal = 3 cols  
-              // Row 3: 1 normal + wide (2 cols) = 3 cols
-              // Row 4: wide (2 cols) + 1 normal = 3 cols
-              // Row 5: 3 normal = 3 cols
+              // Grid: 3 columns, 9 items
+              // Layout:
+              // Row 1-2: Large (2x2) [0] + normal [1] + normal [2]
+              // Row 3: wide (2 cols) [3] + normal [4]
+              // Row 4: normal [5] + wide (2 cols) [6]
+              // Row 5: normal [7] + normal [8] + empty -> make [7] wide
               const bentoClass = index === 0 ? 'portfolio-bento-large' : 
                                  index === 3 ? 'portfolio-bento-wide' : 
-                                 index === 5 ? 'portfolio-bento-wide' : '';
+                                 index === 6 ? 'portfolio-bento-wide' :
+                                 index === 8 ? 'portfolio-bento-wide' : '';
               return (
                 <motion.div
                   key={item.id}
