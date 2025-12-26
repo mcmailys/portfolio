@@ -437,8 +437,8 @@ const HomePage = () => {
           <div className="portfolio-bento-grid">
             {filteredPortfolio.map((item, index) => {
               const bentoClass = index === 0 ? 'portfolio-bento-large' : 
-                                 index === 3 ? 'portfolio-bento-wide' : 
-                                 index === 4 ? 'portfolio-bento-tall' : '';
+                                 index === 4 ? 'portfolio-bento-wide' : 
+                                 index === 7 ? 'portfolio-bento-wide' : '';
               return (
                 <motion.div
                   key={item.id}
