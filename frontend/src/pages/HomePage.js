@@ -256,9 +256,12 @@ const HomePage = () => {
             <p className="text-gray-400 text-lg">Services créatifs complets pour votre marque</p>
           </motion.div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="bento-grid">
             {services.map((service, index) => {
               const Icon = iconMap[service.icon];
+              const bentoClass = index === 0 ? 'bento-large' : 
+                                 index === 3 ? 'bento-wide' : 
+                                 index === 5 ? 'bento-tall' : '';
               return (
                 <motion.div
                   key={service.id}
@@ -266,13 +269,13 @@ const HomePage = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.1 }}
-                  className="service-card"
+                  className={`service-card-bento ${bentoClass}`}
                 >
                   <div className="icon-wrapper">
                     <Icon size={32} />
                   </div>
-                  <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
-                  <p className="text-gray-400">{service.description}</p>
+                  <h3 className="text-xl md:text-2xl font-bold mb-3">{service.title}</h3>
+                  <p className="text-gray-400 text-sm md:text-base">{service.description}</p>
                 </motion.div>
               );
             })}
