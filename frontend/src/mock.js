@@ -72,7 +72,7 @@ export const portfolioItems = [
     id: 5,
     title: "Refonte Feed Instagram",
     category: "Feeds Instagram",
-    image: "https://customer-assets.emergentagent.com/job_dae5c0bd-33ae-48db-83d8-2072280a2ee9/artifacts/6lycewmd_social%20media%20instagram.png",
+    image: "https://customer-assets.emergentagent.com/job_dae5c0bd-33ae-48db-83d8-2072280a2ee9/artifacts/2z4l8p69_social%20media%20instagram.png",
     description: "Refonte esthétique complète d'Instagram avec ensemble de templates"
   },
   {
