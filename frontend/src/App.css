@@ -314,6 +314,122 @@ body {
   transform: translateY(0);
 }
 
+/* Portfolio Bento Grid */
+.portfolio-bento-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 280px;
+  gap: 1.25rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.portfolio-bento-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(240, 238, 165, 0.1);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.portfolio-bento-item:hover {
+  border-color: rgba(240, 238, 165, 0.4);
+  box-shadow: 0 10px 40px rgba(240, 238, 165, 0.2);
+  transform: translateY(-5px);
+}
+
+.portfolio-bento-image-wrapper {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.portfolio-bento-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.portfolio-bento-item:hover .portfolio-bento-image {
+  transform: scale(1.08);
+}
+
+.portfolio-bento-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.7) 50%, transparent 100%);
+  padding: 1.5rem;
+  transform: translateY(30%);
+  transition: transform 0.3s ease;
+}
+
+.portfolio-bento-item:hover .portfolio-bento-overlay {
+  transform: translateY(0);
+}
+
+/* Bento variations for portfolio */
+.portfolio-bento-large {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.portfolio-bento-wide {
+  grid-column: span 2;
+}
+
+.portfolio-bento-tall {
+  grid-row: span 2;
+}
+
+/* Responsive Portfolio Bento */
+@media (max-width: 1200px) {
+  .portfolio-bento-grid {
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 250px;
+  }
+  
+  .portfolio-bento-large {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+@media (max-width: 900px) {
+  .portfolio-bento-grid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 220px;
+  }
+  
+  .portfolio-bento-large {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+  
+  .portfolio-bento-tall {
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .portfolio-bento-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 280px;
+    gap: 1rem;
+  }
+  
+  .portfolio-bento-large,
+  .portfolio-bento-wide,
+  .portfolio-bento-tall {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+}
+
 .category-tag {
   display: inline-block;
   background: rgba(240, 238, 165, 0.2);
