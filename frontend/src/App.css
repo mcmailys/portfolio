@@ -317,10 +317,10 @@ body {
 /* Portfolio Bento Grid */
 .portfolio-bento-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   grid-auto-rows: 320px;
   gap: 1.5rem;
-  max-width: 1400px;
+  max-width: 1200px;
   margin: 0 auto;
 }
 
@@ -442,35 +442,23 @@ body {
 }
 
 /* Responsive Portfolio Bento */
-@media (max-width: 1200px) {
+@media (max-width: 1024px) {
   .portfolio-bento-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     grid-auto-rows: 300px;
   }
   
   .portfolio-bento-large {
     grid-column: span 2;
-    grid-row: span 2;
-  }
-}
-
-@media (max-width: 900px) {
-  .portfolio-bento-grid {
-    grid-template-columns: repeat(2, 1fr);
-    grid-auto-rows: 280px;
+    grid-row: span 1;
   }
   
-  .portfolio-bento-large {
+  .portfolio-bento-wide {
     grid-column: span 2;
-    grid-row: span 1;
   }
   
   .portfolio-bento-tall {
     grid-row: span 1;
-  }
-  
-  .portfolio-bento-image {
-    height: 55%;
   }
 }
 
