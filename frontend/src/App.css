@@ -403,21 +403,21 @@ body {
 
 /* Bento variations for portfolio */
 .portfolio-bento-large {
-  grid-column: span 2;
-  grid-row: span 2;
+  grid-column: span 1;
+  grid-row: span 1;
 }
 
 .portfolio-bento-large .portfolio-bento-image {
-  height: 70%;
+  height: 60%;
 }
 
 .portfolio-bento-large .portfolio-bento-overlay h3 {
-  font-size: 1.4rem;
+  font-size: 1.1rem;
 }
 
 .portfolio-bento-large .portfolio-bento-overlay p {
-  font-size: 0.95rem;
-  -webkit-line-clamp: 3;
+  font-size: 0.85rem;
+  -webkit-line-clamp: 2;
 }
 
 .portfolio-bento-wide {
@@ -450,7 +450,7 @@ body {
   }
   
   .portfolio-bento-large {
-    grid-column: span 2;
+    grid-column: span 1;
     grid-row: span 1;
   }
   
