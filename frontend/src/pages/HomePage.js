@@ -323,17 +323,19 @@ const HomePage = () => {
             initial="hidden"
             whileInView="visible"
             viewport={viewport}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16"
+            className="services-list mt-16"
           >
-            {services.map((service) => {
+            {services.map((service, i) => {
               const Icon = iconMap[service.icon];
               return (
-                <motion.div key={service.id} variants={fadeUp} className="service-card" data-testid={`service-card-${service.id}`}>
-                  <div className="icon-wrapper">
-                    <Icon size={26} strokeWidth={1.5} />
+                <motion.div key={service.id} variants={fadeUp} className="service-row" data-testid={`service-card-${service.id}`}>
+                  <span className="service-num">{String(i + 1).padStart(2, "0")}</span>
+                  <div className="service-icon"><Icon size={22} strokeWidth={1.5} /></div>
+                  <div className="service-row-text">
+                    <h3 className="service-row-title">{service.title}</h3>
+                    <p className="service-row-desc">{service.description}</p>
                   </div>
-                  <h3 className="card-title">{service.title}</h3>
-                  <p className="card-text">{service.description}</p>
+                  <ArrowUpRight className="service-arrow" size={22} />
                 </motion.div>
               );
             })}

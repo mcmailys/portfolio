@@ -233,6 +233,99 @@ nav { background: transparent; }
   background: rgba(240, 238, 165, 0.16);
 }
 
+/* Services — vertical numbered list (épuré) */
+.services-list {
+  max-width: 980px;
+  margin-left: auto;
+  margin-right: auto;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.service-row {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.75rem 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 0.4s var(--ease), padding 0.4s var(--ease);
+}
+
+.service-row:hover {
+  background: rgba(240, 238, 165, 0.03);
+  padding-left: 1.5rem;
+}
+
+.service-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: rgba(240, 238, 165, 0.4);
+  letter-spacing: 0.1em;
+}
+
+.service-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 0.7rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--neon-glow);
+  border: 1px solid rgba(240, 238, 165, 0.2);
+  background: rgba(240, 238, 165, 0.06);
+  transition: background 0.4s var(--ease);
+}
+
+.service-row:hover .service-icon {
+  background: rgba(240, 238, 165, 0.14);
+}
+
+.service-row-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #fafafa;
+  transition: color 0.3s var(--ease);
+}
+
+.service-row:hover .service-row-title {
+  color: var(--neon-glow);
+}
+
+.service-row-desc {
+  font-size: 0.92rem;
+  color: var(--gray-text);
+  margin-top: 0.3rem;
+  line-height: 1.55;
+  max-width: 620px;
+}
+
+.service-arrow {
+  color: rgba(255, 255, 255, 0.25);
+  transition: transform 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.service-row:hover .service-arrow {
+  color: var(--neon-glow);
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 640px) {
+  .service-row {
+    grid-template-columns: auto auto 1fr;
+    gap: 1rem;
+    padding: 1.25rem 0.25rem;
+    align-items: flex-start;
+  }
+  .service-row:hover { padding-left: 0.5rem; }
+  .service-arrow { display: none; }
+  .service-num { font-size: 0.8rem; padding-top: 0.6rem; }
+  .service-icon { width: 40px; height: 40px; }
+  .service-row-title { font-size: 1.1rem; }
+}
+
 /* Portfolio Bento Grid */
 .portfolio-bento-grid {
   display: grid;
