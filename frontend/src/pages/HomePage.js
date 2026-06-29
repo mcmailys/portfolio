@@ -323,19 +323,20 @@ const HomePage = () => {
             initial="hidden"
             whileInView="visible"
             viewport={viewport}
-            className="services-list mt-16"
+            className="services-zigzag mt-16"
           >
             {services.map((service, i) => {
               const Icon = iconMap[service.icon];
               return (
-                <motion.div key={service.id} variants={fadeUp} className="service-row" data-testid={`service-card-${service.id}`}>
-                  <span className="service-num">{String(i + 1).padStart(2, "0")}</span>
-                  <div className="service-icon"><Icon size={22} strokeWidth={1.5} /></div>
-                  <div className="service-row-text">
-                    <h3 className="service-row-title">{service.title}</h3>
-                    <p className="service-row-desc">{service.description}</p>
+                <motion.div key={service.id} variants={fadeUp} className="service-zig" data-testid={`service-card-${service.id}`}>
+                  <div className="service-zig-media">
+                    <span className="service-zig-num">{String(i + 1).padStart(2, "0")}</span>
+                    <Icon size={40} strokeWidth={1.25} />
                   </div>
-                  <ArrowUpRight className="service-arrow" size={22} />
+                  <div className="service-zig-body">
+                    <h3 className="service-zig-title">{service.title}</h3>
+                    <p className="service-zig-desc">{service.description}</p>
+                  </div>
                 </motion.div>
               );
             })}

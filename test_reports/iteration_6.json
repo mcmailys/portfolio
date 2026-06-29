@@ -1,0 +1,54 @@
+{
+  "summary": "Frontend-only retest of the McMailys portfolio after the services section was rebuilt from a numbered-list into a ZIGZAG layout. Validated structure, alternating order, mobile stacking, and full regression of hero/portfolio/clients/testimonials/cta/footer/nav/supports-slider/portfolio-filter on both desktop (1280x800) and mobile (390x844). All targeted assertions PASS. No code changes required.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "services_zigzag_description": "Section #services renders inside a vertical .services-zigzag flex column (gap ~3rem) holding exactly 6 .service-zig rows with data-testid service-card-1..6. On DESKTOP (1280x800) each row is a 2-column CSS grid (computed grid-template-columns = '476px 476px'). The left/right alternation works via :nth-child(even) overrides: rows 1,3,5 keep default flow (media on the LEFT — computed order=0 for both media and body, but DOM order places .service-zig-media first), and rows 2,4,6 swap to media on the RIGHT (computed style: .service-zig-media order=2, .service-zig-body order=1). Each .service-zig-media is a ~210px-tall outlined rounded panel that displays the step number .service-zig-num (01..06) in the top-left and a centered lucide icon (Palette, Share2, Printer, TrendingUp, Instagram, Target). The .service-zig-body shows .service-zig-title (h3) and .service-zig-desc (p) in French. Hover lightly lifts the media panel. The visual rhythm produces a clean zigzag: 01 Design Graphique (left media), 02 Gestion des Réseaux Sociaux (right media), 03 Services d'Impression (left), 04 Audits Marketing (right), 05 Feeds Instagram (left), 06 Stratégie de Marque (right). On MOBILE (390x844) the grid collapses to a single column (grid-template-columns = '342px'), all even-row order overrides are reset to 0, so every row is stacked: media panel (150px height) on top, title + description below — readable and consistent across all 6 rows.",
+  "desktop_validation": {
+    "services_section_present": true,
+    "services_zigzag_container_present": true,
+    "service_zig_row_count": 6,
+    "service_card_testid_1_to_6_all_present": true,
+    "alternation_computed_order_ok": true,
+    "row_order_details": "rows 1,3,5 -> media_order=0/body_order=0 ; rows 2,4,6 -> media_order=2/body_order=1",
+    "grid_template_columns_per_row": "476px 476px"
+  },
+  "mobile_validation": {
+    "service_zig_row_count": 6,
+    "grid_template_columns_per_row": "342px (single column)",
+    "all_rows_order_reset_to_0": true,
+    "stacking_ok": true
+  },
+  "regression_validation": {
+    "hero_video": {"autoplay": false, "controls": false, "muted": true, "playsInline": true, "pointer_events": "none", "src_loaded": "/Portfolio/hero.mp4"},
+    "portfolio_items": 9,
+    "client_logos": 12,
+    "testimonials": 3,
+    "cta_section": true,
+    "footer": true,
+    "scroll_progress_grows": "0px -> 570px on scroll",
+    "nav_buttons_no_blank": {"nav-services": "ok", "nav-portfolio": "ok", "nav-clients": "ok", "nav-testimonials": "ok"},
+    "hero_portfolio_btn": "ok (page not blanked)",
+    "nav_contact_navigates_to": "/#/about",
+    "supports_slider": {"indicators": 7, "next_btn": true, "prev_btn": true, "next_advances": "indicator-0 -> indicator-1", "prev_reverses": "back to indicator-0", "indicator_click": "indicator-3 click activates indicator-3"},
+    "portfolio_filter": {"initial": 9, "Design_Graphique": 3, "Tous": 9}
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "HomePage.js is 597 lines — still under the 700-line guideline but approaching it; consider extracting Hero/Services/Portfolio/Supports/Testimonials into separate components for maintainability.",
+    "The supports slider uses data-testid 'slider-prev' / 'slider-next' / 'slide-indicator-N' (consistent and good).",
+    "Services zigzag CSS depends on :nth-child(even) — if framer-motion ever wraps rows in extra siblings it could break alternation; current implementation maps directly so it is safe."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped per request)", "frontend": "100%"},
+  "test_credentials": "N/A (no auth)",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Services section now uses ZIGZAG layout: .services-zigzag > 6x .service-zig > (.service-zig-media + .service-zig-body). Alternation handled by CSS :nth-child(even) order swap (media:order 2, body:order 1). Mobile breakpoint <=768px collapses to single column and resets order. data-testid map: services-section, service-card-1..6 (on .service-zig rows). For supports slider use data-testid slider-prev / slider-next / slide-indicator-0..6 (NOT 'support-*'). Hero video element selector is 'video.hero-video' (the .hero-scroll-track is its container section, not the video itself).",
+  "rca of the issue": "N/A — no defects found this iteration."
+}
