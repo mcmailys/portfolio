@@ -1,0 +1,23 @@
+{
+  "summary": "Verified mobile fix for hero video on HomePage. Mobile (390x844) uses 'hero-mobile' class with autoplay+loop+muted+playsInline video and ~1 viewport height. Desktop (1280x800) retains 'hero-scroll-track' with autoplay=false (scroll-scrubbed) and correct /Portfolio/hero.mp4 + /Portfolio/hero-poster.jpg assets. All sections render, mobile menu nav, desktop nav buttons, hero CTA, slider, and portfolio filter all work without blanking the page on both viewports. Assets serve 200 with Accept-Ranges: bytes.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "HomePage.js is 609 lines — consider splitting into Hero, Services, Portfolio, Slider, Clients, Testimonials, CTA, Footer sub-components for maintainability.",
+    "useScroll target=heroRef triggers a framer-motion warning ('container has non-static position') when on mobile branch because heroRef is unused; consider guarding the useScroll hook by isMobile or always attaching heroRef. Currently harmless (warning only)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a (frontend-only test)", "frontend": "100%"},
+  "test_credentials": "n/a (no auth)",
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Mobile vs desktop hero branch fix is verified working. Tests executed via Playwright at http://localhost:3000/Portfolio/ on viewports 390x844 and 1280x800. Headless Chromium cannot decode H.264 so video.play() will reject silently — that's expected and the spec only requires the autoplay/loop/muted/playsinline attributes to be present (verified via DOM properties). All other regression checks (sections counts: services 6, portfolio 9, clients 12, testimonials 3; slider; filters; nav buttons; scroll-progress) pass.",
+  "rca of the issue": "Original mobile bug: scroll-scrub relies on hero being a 150vh sticky track + setting video.currentTime per scroll, which is unreliable on mobile (touch scroll cadence + Safari/iOS H.264 currentTime quirks). Fix: matchMedia('(max-width: 768px)') branches the hero render — on mobile it renders a 100vh <section class='hero-mobile'> with the video as a normal autoplay-loop-muted-playsinline background; on desktop it keeps <section class='hero-scroll-track'>. useEffect on [isMobile] calls vid.play() (mobile) or vid.pause()+currentTime=0.01 (desktop). The useMotionValueEvent scrub handler is also guarded with `if (isMobile) return;`."
+}
