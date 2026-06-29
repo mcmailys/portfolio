@@ -562,7 +562,7 @@ nav { background: transparent; }
 /* Hero Section — scroll-driven video */
 .hero-scroll-track {
   position: relative;
-  height: 230vh;
+  height: 150vh;
 }
 
 .hero-sticky {
@@ -577,7 +577,7 @@ nav { background: transparent; }
 }
 
 @media (max-width: 768px) {
-  .hero-scroll-track { height: 200vh; }
+  .hero-scroll-track { height: 135vh; }
   .hero-sticky { min-height: 540px; }
 }
 

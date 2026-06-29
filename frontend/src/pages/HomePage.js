@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
+import { motion, useScroll, useTransform, useMotionValueEvent, useSpring } from "framer-motion";
 import {
   Palette, Share2, Printer, TrendingUp, Instagram, Target,
   Menu, X, Star, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight
@@ -63,14 +63,21 @@ const HomePage = () => {
     target: heroRef,
     offset: ["start start", "end end"]
   });
+  // Smooth the progress so the video plays continuously instead of snapping per scroll event
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 28,
+    mass: 0.25,
+    restDelta: 0.0005
+  });
   const heroTextY = useTransform(scrollYProgress, [0, 0.35], [0, -80]);
   const heroTextOpacity = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
   const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
 
-  useMotionValueEvent(scrollYProgress, "change", (v) => {
+  useMotionValueEvent(smoothProgress, "change", (v) => {
     const vid = videoRef.current;
     if (vid && videoDuration) {
-      const t = Math.min(videoDuration - 0.05, Math.max(0, v * videoDuration));
+      const t = Math.min(videoDuration - 0.03, Math.max(0, v * videoDuration));
       if (!Number.isNaN(t)) vid.currentTime = t;
     }
   });
