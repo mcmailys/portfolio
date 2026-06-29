@@ -1,0 +1,48 @@
+{
+  "summary": "Executed Playwright runtime verification of the unified hero scroll-scrub fix on both mobile (390x844) and desktop (1280x800). All required checks pass: hero-section uses 'hero-scroll-track' (NOT 'hero-mobile') on BOTH viewports; the hero <video> DOM properties are autoplay=false, loop=false, controls=false, muted=true, playsInline=true; computed pointer-events='none'; hero offsetHeight (1139 mobile, 1200 desktop) > window.innerHeight confirming the tall sticky track. All section counts correct on mobile (services=6, portfolio=9, clients=12, testimonials=3, cta+footer present). .scroll-progress scaleX grows from 0 to 0.39 on scroll. Mobile menu toggle opens and mobile-nav-services/portfolio/clients/testimonials all keep hero-section present (no blanking). Desktop nav buttons + hero-portfolio-btn don't blank; nav-contact navigates to /Portfolio/#/about. Slider has 7 indicators (data-testid='slide-indicator-N'), next/prev/indicator-3 all work. Portfolio filter 'Design Graphique' shows 3 items, 'Tous' restores 9. Assets: /Portfolio/hero.mp4 -> 200 with Accept-Ranges: bytes; /Portfolio/hero-poster.jpg -> 200.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "HomePage.js is ~594 lines — consider splitting into Hero, Services, Portfolio, Slider, Clients, Testimonials, CTA, Footer sub-components for maintainability.",
+    "Note: spec mentions 'slider-indicator-N' but actual data-testid is 'slide-indicator-N' (line 436 of HomePage.js). Both naming would work but consistency between spec and code is worth aligning."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "n/a (frontend-only test)", "frontend": "100%"},
+  "test_credentials": "n/a (no auth)",
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "verification_details": {
+    "mobile_390x844": {
+      "heroClass": "hero-scroll-track",
+      "heroOffsetHeight": 1139,
+      "windowInnerHeight": 844,
+      "video": {"autoplay": false, "loop": false, "controls": false, "muted": true, "playsInline": true, "pointerEvents": "none", "src": "http://localhost:3000/Portfolio/hero.mp4"},
+      "section_counts": {"services": 6, "portfolio": 9, "clients": 12, "testimonials": 3, "cta": true, "footer": true},
+      "scroll_progress": {"before_scaleX": 0, "after_scaleX_at_50pct": 0.390111},
+      "mobile_nav_keeps_hero": {"services": true, "portfolio": true, "clients": true, "testimonials": true}
+    },
+    "desktop_1280x800": {
+      "heroClass": "hero-scroll-track",
+      "heroOffsetHeight": 1200,
+      "video": {"autoplay": false, "loop": false, "controls": false, "muted": true, "playsInline": true, "pointerEvents": "none"},
+      "section_counts": {"services": 6, "portfolio": 9, "clients": 12, "testimonials": 3},
+      "nav_keeps_hero": {"services": true, "portfolio": true, "clients": true, "testimonials": true, "hero_portfolio_btn": true},
+      "nav_contact_url": "http://localhost:3000/Portfolio/#/about",
+      "slider": {"next": true, "prev": true, "indicators_count": 7, "indicator_3_click_activates": "slide-indicator-3"},
+      "portfolio_filter": {"Design_Graphique_count": 3, "Tous_count": 9}
+    },
+    "assets": {
+      "hero.mp4": {"status": 200, "accept_ranges": "bytes", "content_type": "video/mp4"},
+      "hero-poster.jpg": {"status": 200}
+    }
+  },
+  "context_for_next_testing_agent": "Unified hero scroll-scrub fix is fully verified on both mobile (390x844) and desktop (1280x800). Hero uses single 'hero-scroll-track' branch with pointer-events:none on video and no autoplay/loop/controls/play-button visible. Headless Chromium cannot decode H.264 so we don't verify currentTime scrub progression — that requires manual real-device testing. All other runtime checks pass.",
+  "rca of the issue": "Original mobile bug: a native play button appeared because previous iteration branched mobile to render <video autoplay loop controls?> in 'hero-mobile' container. Current fix unifies the render: a single <section className='hero-scroll-track'> with a single <video muted playsInline preload='auto' tabIndex=-1 className='hero-video'> (no autoplay/loop/controls attribute). CSS .hero-video has pointer-events:none. A useEffect primes the video (play().then(pause())) on mount and on first touchstart so iOS allows currentTime seeks without showing a play button. useMotionValueEvent(smoothProgress) updates video.currentTime on scroll without a mobile guard so scrub works on both. Verified via DOM properties (autoplay=false, controls=false, loop=false, muted=true, playsInline=true) and computed pointer-events='none'."
+}

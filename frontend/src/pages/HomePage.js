@@ -51,7 +51,6 @@ const HomePage = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [videoDuration, setVideoDuration] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
 
   const heroRef = useRef(null);
   const videoRef = useRef(null);
@@ -76,7 +75,6 @@ const HomePage = () => {
   const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
 
   useMotionValueEvent(smoothProgress, "change", (v) => {
-    if (isMobile) return;
     const vid = videoRef.current;
     if (vid && videoDuration) {
       const t = Math.min(videoDuration - 0.03, Math.max(0, v * videoDuration));
@@ -159,32 +157,31 @@ const HomePage = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Detect mobile (touch / small viewport) — scroll-scrub is unreliable there
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 768px)");
-    const update = () => setIsMobile(mq.matches);
-    update();
-    mq.addEventListener("change", update);
-    return () => mq.removeEventListener("change", update);
-  }, []);
-
-  // Desktop: pause + scrub via scroll. Mobile: autoplay loop background video.
+  // Prime the video so iOS/Safari renders frames when we set currentTime (scroll-scrub),
+  // then keep it paused. Scroll position drives currentTime on all devices.
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
     vid.muted = true;
+
     const onMeta = () => setVideoDuration(vid.duration || 0);
     if (vid.readyState >= 1) onMeta();
     else vid.addEventListener("loadedmetadata", onMeta, { once: true });
 
-    if (isMobile) {
+    const prime = () => {
       const p = vid.play();
-      if (p !== undefined) p.catch(() => {});
-    } else {
-      vid.pause();
-      if (vid.readyState >= 1) vid.currentTime = 0.01;
-    }
-  }, [isMobile]);
+      if (p !== undefined) {
+        p.then(() => { vid.pause(); vid.currentTime = 0.01; }).catch(() => {});
+      } else {
+        vid.pause();
+      }
+    };
+    prime();
+    // Some mobile browsers require a user gesture to allow frame rendering on seek
+    const onFirstTouch = () => { prime(); };
+    window.addEventListener("touchstart", onFirstTouch, { once: true, passive: true });
+    return () => window.removeEventListener("touchstart", onFirstTouch);
+  }, []);
 
   const categories = ["Tous", ...new Set(portfolioItems.map(item => item.category))];
   const filteredPortfolio = selectedCategory === "Tous"
@@ -197,11 +194,10 @@ const HomePage = () => {
       muted
       playsInline
       preload="auto"
-      autoPlay={isMobile}
-      loop={isMobile}
       className="hero-video"
       poster={`${process.env.PUBLIC_URL}/hero-poster.jpg`}
       webkit-playsinline="true"
+      tabIndex={-1}
       onLoadedMetadata={(e) => { setVideoDuration(e.target.duration || 0); }}
     >
       <source src={`${process.env.PUBLIC_URL}/hero.mp4`} type="video/mp4" />
@@ -296,38 +292,26 @@ const HomePage = () => {
         </div>
       </nav>
 
-      {/* Hero Section — desktop scrubs on scroll, mobile autoplays */}
-      {isMobile ? (
-        <section className="hero-mobile" data-testid="hero-section">
-          <div className="hero-video-wrapper">
+      {/* Hero Section — video scrubs on scroll (desktop + mobile) */}
+      <section ref={heroRef} className="hero-scroll-track" data-testid="hero-section">
+        <div className="hero-sticky">
+          <motion.div className="hero-video-wrapper" style={{ scale: heroScale }}>
             {heroVideo}
             <div className="hero-video-overlay"></div>
-          </div>
-          <div className="hero-content-overlay">
+          </motion.div>
+
+          <motion.div
+            className="hero-content-overlay"
+            style={{ y: heroTextY, opacity: heroTextOpacity }}
+          >
             {heroInner}
-          </div>
-        </section>
-      ) : (
-        <section ref={heroRef} className="hero-scroll-track" data-testid="hero-section">
-          <div className="hero-sticky">
-            <motion.div className="hero-video-wrapper" style={{ scale: heroScale }}>
-              {heroVideo}
-              <div className="hero-video-overlay"></div>
-            </motion.div>
+          </motion.div>
 
-            <motion.div
-              className="hero-content-overlay"
-              style={{ y: heroTextY, opacity: heroTextOpacity }}
-            >
-              {heroInner}
-            </motion.div>
-
-            <motion.div className="scroll-hint" style={{ opacity: heroTextOpacity }} aria-hidden="true">
-              <span></span>
-            </motion.div>
-          </div>
-        </section>
-      )}
+          <motion.div className="scroll-hint" style={{ opacity: heroTextOpacity }} aria-hidden="true">
+            <span></span>
+          </motion.div>
+        </div>
+      </section>
 
       {/* Services Section */}
       <section id="services" className="section-pad bg-darker" data-testid="services-section">
