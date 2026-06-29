@@ -227,11 +227,11 @@ const HomePage = () => {
               playsInline
               preload="auto"
               className="hero-video"
-              poster="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/8vevp5tb_logo%20secondaire%20mcmailys.png"
+              poster={`${process.env.PUBLIC_URL}/hero-poster.jpg`}
               webkit-playsinline="true"
               onLoadedMetadata={(e) => { setVideoDuration(e.target.duration || 0); }}
             >
-              <source src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/ity5x2j3_169%20logo%20reveal%20mcmailys.mp4" type="video/mp4" />
+              <source src={`${process.env.PUBLIC_URL}/hero.mp4`} type="video/mp4" />
             </video>
             <div className="hero-video-overlay"></div>
           </motion.div>
