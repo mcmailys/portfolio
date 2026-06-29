@@ -123,6 +123,7 @@ const AboutPage = () => {
                     required
                     className="form-input"
                     placeholder="Jean Dupont"
+                    data-testid="contact-name"
                   />
                 </div>
 
@@ -139,6 +140,7 @@ const AboutPage = () => {
                     required
                     className="form-input"
                     placeholder="jean@exemple.com"
+                    data-testid="contact-email"
                   />
                 </div>
 
@@ -155,6 +157,7 @@ const AboutPage = () => {
                     rows="6"
                     className="form-input resize-none"
                     placeholder="Parlez-moi de votre projet..."
+                    data-testid="contact-message"
                   />
                 </div>
 
@@ -162,6 +165,7 @@ const AboutPage = () => {
                   type="submit"
                   disabled={isSubmitting}
                   className="btn-neon-large w-full flex items-center justify-center gap-2"
+                  data-testid="contact-submit"
                 >
                   {isSubmitting ? (
                     "Envoi en cours..."

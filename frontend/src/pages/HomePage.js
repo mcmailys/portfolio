@@ -138,6 +138,12 @@ const HomePage = () => {
   const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % pubSlides.length);
   const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + pubSlides.length) % pubSlides.length);
 
+  const scrollToSection = (id) => {
+    const el = document.getElementById(id);
+    if (el) el.scrollIntoView({ behavior: "smooth" });
+    setMobileMenuOpen(false);
+  };
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
     window.addEventListener("scroll", onScroll);
@@ -179,10 +185,10 @@ const HomePage = () => {
             </Link>
 
             <div className="hidden md:flex items-center gap-10">
-              <a href="#services" className="nav-link" data-testid="nav-services">Services</a>
-              <a href="#portfolio" className="nav-link" data-testid="nav-portfolio">Portfolio</a>
-              <a href="#clients" className="nav-link" data-testid="nav-clients">Clients</a>
-              <a href="#testimonials" className="nav-link" data-testid="nav-testimonials">Témoignages</a>
+              <button onClick={() => scrollToSection("services")} className="nav-link" data-testid="nav-services">Services</button>
+              <button onClick={() => scrollToSection("portfolio")} className="nav-link" data-testid="nav-portfolio">Portfolio</button>
+              <button onClick={() => scrollToSection("clients")} className="nav-link" data-testid="nav-clients">Clients</button>
+              <button onClick={() => scrollToSection("testimonials")} className="nav-link" data-testid="nav-testimonials">Témoignages</button>
               <Link to="/about" className="btn-neon" data-testid="nav-contact">Me Contacter</Link>
             </div>
 
@@ -199,12 +205,12 @@ const HomePage = () => {
             <motion.div
               initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
-              className="md:hidden mt-4 pb-4 flex flex-col gap-4"
+              className="md:hidden mt-4 pb-4 flex flex-col gap-4 items-start"
             >
-              <a href="#services" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Services</a>
-              <a href="#portfolio" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Portfolio</a>
-              <a href="#clients" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Clients</a>
-              <a href="#testimonials" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Témoignages</a>
+              <button onClick={() => scrollToSection("services")} className="nav-link" data-testid="mobile-nav-services">Services</button>
+              <button onClick={() => scrollToSection("portfolio")} className="nav-link" data-testid="mobile-nav-portfolio">Portfolio</button>
+              <button onClick={() => scrollToSection("clients")} className="nav-link" data-testid="mobile-nav-clients">Clients</button>
+              <button onClick={() => scrollToSection("testimonials")} className="nav-link" data-testid="mobile-nav-testimonials">Témoignages</button>
               <Link to="/about" className="btn-neon inline-block text-center" onClick={() => setMobileMenuOpen(false)}>Me Contacter</Link>
             </motion.div>
           )}
@@ -265,7 +271,7 @@ const HomePage = () => {
                 transition={{ duration: 0.8, ease: EASE, delay: 0.45 }}
                 className="flex flex-col sm:flex-row gap-4 justify-center mt-10"
               >
-                <a href="#services" className="btn-neon" data-testid="hero-portfolio-btn">Voir Mon Travail</a>
+                <button onClick={() => scrollToSection("services")} className="btn-neon" data-testid="hero-portfolio-btn">Voir Mon Travail</button>
                 <Link to="/about" className="btn-outline" data-testid="hero-contact-btn">Me Contacter</Link>
               </motion.div>
             </div>
