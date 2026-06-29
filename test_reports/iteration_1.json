@@ -1,0 +1,49 @@
+{
+  "summary": "Frontend-only review of McMailys (HashRouter, frontend-only React+Tailwind+framer-motion). Verified all required sections render, scrollHeight is 9331px (~8.6x viewport), whileInView reveals reach opacity≈1 across services / flyers / supports / portfolio / clients / testimonials / CTA / footer. Top neon scroll-progress bar scales with scroll (matrix scaleX ≈ 0.26 mid page). Supports slider works with all 7 slides including 'Spécial Restauration' and 'Textile & Goodies Personnalisés'. Portfolio filters work (9 -> 3 items on 'Design Graphique', back to 9 on 'Tous'). Contact form on /about submits and shows success toast. Mobile menu toggle opens menu. CRITICAL: Hash-anchor in-page nav links (`<a href=\"#services\">` etc.) are broken under HashRouter — clicking them navigates to /#services which is treated as a non-existent route, blanking the page. Hero 'Voir Mon Travail' button suffers the same issue. Hero video scroll-scrubbing logic looks correct in code but CANNOT be verified by automation because headless Chromium has no H.264 codec (canPlayType('video/mp4; codecs=\"avc1...\"')='' ; networkState=3 NO_SOURCE, duration=NaN) — needs verification in a real Chrome/Firefox with proprietary codecs.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "HomePage navigation", "issue": "Clicking nav-services / nav-portfolio / nav-clients / nav-testimonials (and the hero 'Voir Mon Travail' button) navigates to /#services etc. Because the app uses HashRouter, the URL hash is interpreted as a route. No route matches, so the page goes blank (body innerText length = 18). Confirmed by visiting /#services -> hero-section count became 0. Same issue for mobile menu anchor links.", "selector": "a[data-testid='nav-services'], a[data-testid='nav-portfolio'], a[data-testid='nav-clients'], a[data-testid='nav-testimonials'], a[data-testid='hero-portfolio-btn']", "priority": "CRITICAL"},
+      {"component": "Hero video scroll-scrub", "issue": "UNVERIFIABLE in headless Chromium — the source mp4 is H.264 which headless Chromium lacks codec for (canPlayType for avc1 returns ''). Video duration stays NaN, readyState=0, networkState=3 (NO_SOURCE). Resulting useMotionValueEvent guard (videoDuration falsy) prevents currentTime from advancing during scroll. The code logic appears correct but real-browser verification is required. The video URL itself returns 200 (21MB MP4) so it's not a CDN issue.", "selector": "video.hero-video", "priority": "HIGH"},
+      {"component": "AboutPage contact form", "issue": "Form inputs (name/email/message) and submit button have NO data-testid attributes. Functional behaviour works (submit triggers success toast 'Message Envoyé !') but selectors are not test-friendly per project convention.", "selector": "input[name='name'], input[name='email'], textarea[name='message'], button[type='submit']", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "verified_features": [
+    "All 9 main sections render with correct data-testid",
+    "6 service cards present (service-card-1..6)",
+    "9 portfolio items present (portfolio-item-1..9)",
+    "12 client logos present (client-logo-1..12)",
+    "Document scrollHeight = 9331px (~8.64x viewport) — page is scrollable end-to-end",
+    "All section motion children settle at opacity ≈ 1 once scrolled into view (framer-motion whileInView reveals working)",
+    ".scroll-progress fixed bar transforms scaleX from ~0 to >0 as user scrolls (verified matrix(0.2558, 0, 0, 1, 0, 0))",
+    "Supports slider: 7 slide indicators, slider-next advances slide title (Tout ce dont... -> Cartes de visite/fidélité), slider-prev works, indicator-5 -> 'Spécial Restauration', indicator-6 -> 'Textile & Goodies Personnalisés'",
+    "Portfolio filter 'Design Graphique' reduces items from 9 -> 3, 'Tous' restores to 9. 6 filter buttons total.",
+    "nav-contact (Link to /about) navigates correctly to /#/about and shows contact form",
+    "Contact form submission shows success toast ('Message Envoyé ! Merci de m'avoir contacté...')",
+    "Mobile viewport: mobile-menu-toggle visible and clicking it reveals 6 nav links"
+  ],
+  "test_report_links": [],
+  "action_items": [
+    "FIX nav anchor breakage: either (a) switch HashRouter to BrowserRouter (best long-term), or (b) replace `<a href=\"#services\">` etc. with onClick handlers that call document.getElementById('services').scrollIntoView({behavior:'smooth'}) instead of using URL hash. This must also be applied to the hero 'Voir Mon Travail' button and to mobile menu anchor items. Affected: nav-services, nav-portfolio, nav-clients, nav-testimonials, hero-portfolio-btn, and the mobile menu duplicates.",
+    "Re-encode hero video to include a WebM/VP9 fallback OR verify in real (non-headless) Chrome with proprietary codecs that scrolling does scrub currentTime (video.duration must become numeric on onLoadedMetadata, then useMotionValueEvent sets currentTime). Optional: add a poster image fallback styled to look identical so when codec fails, hero still looks polished. Currently a still poster is set, so visually OK.",
+    "Add data-testid attributes to AboutPage form fields (e.g. contact-name, contact-email, contact-message, contact-submit) and to the success toast.",
+    "Consider also adding data-testid to the success toast element (currently relies on Radix data-state='open' detection)."
+  ],
+  "critical_code_review_comments": [
+    "HashRouter + hash anchors is an architectural mismatch — every `<a href=\"#id\">` will mutate the route. Either remove HashRouter or stop using URL hashes for in-page scroll.",
+    "useMotionValueEvent depends on videoDuration state being set. If onLoadedMetadata never fires (codec failure, slow CDN, blocked source), the entire scroll-scrub feature silently no-ops with no fallback. Recommend showing a static hero (no scroll track) when the video can't load — currently the 230vh scroll track creates a long 'empty' scroll if poster shows but video doesn't progress.",
+    "HomePage.js is ~557 lines and embeds pubSlides data inline. Move slides to mock.js for consistency with services/portfolioItems/etc.",
+    "Form on AboutPage uses mocked setTimeout submit — this is acceptable per spec (frontend-only) but should be highlighted to the user.",
+    "Two duplicate sets of nav links exist (desktop + mobile menu). Same href=\"#...\" issue affects both. DRY this with a shared array."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "70%"},
+  "test_credentials": "N/A (no auth)",
+  "seed_data_creation": "None",
+  "retest_needed": true,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Primary bug to retest is the hash-anchor navigation. After fix, click each nav-* link AND the hero 'Voir Mon Travail' button and confirm the page does NOT blank out (hero-section element must still exist after click). For the hero video scroll-scrub, headless Chromium WILL NOT load H.264 — use a manual real-browser check OR have E1 add a VP9/WebM source. To verify scroll-progress and reveals, the existing tests in this iteration (scaleX of .scroll-progress and opacity ≈ 1 of motion children) are reliable indicators.",
+  "rca_of_the_issue": "HashRouter (from react-router-dom) stores the React route in the URL hash (e.g. /#/about). When the user clicks `<a href=\"#services\">`, the browser sets window.location.hash to '#services', which HashRouter parses as the route '/services'. Because App.js only defines `/` and `/about`, the matched route is none, and the Routes block renders nothing. Result: blank page (body content reduced to 18 chars). Mitigation: use BrowserRouter, or replace anchors with React onClick handlers that scroll to the section by ID without touching the URL hash."
+}

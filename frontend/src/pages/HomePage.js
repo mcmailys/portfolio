@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import Masonry from "react-masonry-css";
-import { 
+import { motion, useScroll, useTransform, useMotionValueEvent } from "framer-motion";
+import {
   Palette, Share2, Printer, TrendingUp, Instagram, Target,
-  Menu, X, Star, ArrowRight
+  Menu, X, Star, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight
 } from "lucide-react";
 import { services, portfolioItems, clientLogos, testimonials } from "../mock";
 
@@ -12,10 +11,69 @@ const iconMap = {
   Palette, Share2, Printer, TrendingUp, Instagram, Target
 };
 
+// Scroll animation presets (épuré)
+const EASE = [0.22, 1, 0.36, 1];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } }
+};
+
+const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } }
+};
+
+const viewport = { once: true, margin: "-80px" };
+
+const SectionHeader = ({ index, overline, title, subtitle, align = "left" }) => (
+  <motion.div
+    variants={stagger}
+    initial="hidden"
+    whileInView="visible"
+    viewport={viewport}
+    className={`section-header ${align === "center" ? "text-center mx-auto" : ""}`}
+  >
+    <motion.div variants={fadeUp} className={`flex items-center gap-3 mb-5 ${align === "center" ? "justify-center" : ""}`}>
+      <span className="section-index">{index}</span>
+      <span className="section-overline">{overline}</span>
+    </motion.div>
+    <motion.h2 variants={fadeUp} className="section-title">{title}</motion.h2>
+    {subtitle && (
+      <motion.p variants={fadeUp} className="section-sub">{subtitle}</motion.p>
+    )}
+  </motion.div>
+);
+
 const HomePage = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState("Tous");
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
+  const [videoDuration, setVideoDuration] = useState(0);
+
+  const heroRef = useRef(null);
+  const videoRef = useRef(null);
+
+  // Page-wide scroll progress (top neon bar)
+  const { scrollYProgress: pageProgress } = useScroll();
+
+  // Hero scroll track -> scrub video frame-by-frame on scroll
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end end"]
+  });
+  const heroTextY = useTransform(scrollYProgress, [0, 0.35], [0, -80]);
+  const heroTextOpacity = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
+  const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
+
+  useMotionValueEvent(scrollYProgress, "change", (v) => {
+    const vid = videoRef.current;
+    if (vid && videoDuration) {
+      const t = Math.min(videoDuration - 0.05, Math.max(0, v * videoDuration));
+      if (!Number.isNaN(t)) vid.currentTime = t;
+    }
+  });
 
   // Slides data
   const pubSlides = [
@@ -77,105 +135,69 @@ const HomePage = () => {
     }
   ];
 
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % pubSlides.length);
-  };
+  const nextSlide = () => setCurrentSlide((prev) => (prev + 1) % pubSlides.length);
+  const prevSlide = () => setCurrentSlide((prev) => (prev - 1 + pubSlides.length) % pubSlides.length);
 
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + pubSlides.length) % pubSlides.length);
-  };
-
-  // Force video autoplay on mobile
   useEffect(() => {
-    const video = document.querySelector('.hero-video');
-    if (video) {
-      // Set attributes directly
-      video.setAttribute('muted', '');
-      video.muted = true;
-      video.setAttribute('playsinline', '');
-      video.setAttribute('webkit-playsinline', '');
-      video.autoplay = true;
-      
-      // Try to play
-      const playPromise = video.play();
-      if (playPromise !== undefined) {
-        playPromise.catch(err => {
-          console.log('Video autoplay failed, retrying...', err);
-          // Retry after a short delay
-          setTimeout(() => {
-            video.play().catch(e => console.log('Retry failed:', e));
-          }, 500);
-        });
-      }
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", onScroll);
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Pause the video; scroll position drives its currentTime
+  useEffect(() => {
+    const vid = videoRef.current;
+    if (vid) {
+      vid.pause();
+      vid.muted = true;
+      const onMeta = () => { setVideoDuration(vid.duration || 0); vid.currentTime = 0.01; };
+      if (vid.readyState >= 1) onMeta();
+      else vid.addEventListener("loadedmetadata", onMeta, { once: true });
     }
-
-    // Also try on user interaction
-    const enableAutoplay = () => {
-      const video = document.querySelector('.hero-video');
-      if (video && video.paused) {
-        video.play().catch(err => console.log('Play on interaction failed:', err));
-      }
-    };
-
-    document.addEventListener('touchstart', enableAutoplay, { once: true });
-    document.addEventListener('click', enableAutoplay, { once: true });
-
-    return () => {
-      document.removeEventListener('touchstart', enableAutoplay);
-      document.removeEventListener('click', enableAutoplay);
-    };
   }, []);
 
   const categories = ["Tous", ...new Set(portfolioItems.map(item => item.category))];
-  
-  const filteredPortfolio = selectedCategory === "Tous" 
-    ? portfolioItems 
+  const filteredPortfolio = selectedCategory === "Tous"
+    ? portfolioItems
     : portfolioItems.filter(item => item.category === selectedCategory);
 
-  const breakpointColumns = {
-    default: 3,
-    1100: 2,
-    700: 1
-  };
-
   return (
-    <div className="min-h-screen bg-dark text-light-text">
+    <div className="min-h-screen bg-dark text-light-text noise-bg">
+      {/* Page scroll progress bar */}
+      <motion.div className="scroll-progress" style={{ scaleX: pageProgress }} />
+
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-dark/95 backdrop-blur-sm border-b border-neon-glow/10">
-        <div className="container mx-auto px-6 py-4">
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${scrolled ? "nav-scrolled" : ""}`} data-testid="main-nav">
+        <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <Link to="/" className="flex items-center hover-glow transition-all duration-300">
-              <img 
-                src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/8vevp5tb_logo%20secondaire%20mcmailys.png" 
-                alt="McMailys Logo" 
-                className="h-10 md:h-12 w-auto object-contain"
+            <Link to="/" className="flex items-center transition-opacity duration-300 hover:opacity-80" data-testid="nav-logo">
+              <img
+                src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/8vevp5tb_logo%20secondaire%20mcmailys.png"
+                alt="McMailys Logo"
+                className="h-9 md:h-11 w-auto object-contain"
               />
             </Link>
-            
-            {/* Desktop Menu */}
-            <div className="hidden md:flex items-center gap-8">
-              <a href="#services" className="nav-link">Services</a>
-              <a href="#portfolio" className="nav-link">Portfolio</a>
-              <a href="#clients" className="nav-link">Clients</a>
-              <a href="#testimonials" className="nav-link">Témoignages</a>
-              <Link to="/about" className="btn-neon">
-                Me Contacter
-              </Link>
+
+            <div className="hidden md:flex items-center gap-10">
+              <a href="#services" className="nav-link" data-testid="nav-services">Services</a>
+              <a href="#portfolio" className="nav-link" data-testid="nav-portfolio">Portfolio</a>
+              <a href="#clients" className="nav-link" data-testid="nav-clients">Clients</a>
+              <a href="#testimonials" className="nav-link" data-testid="nav-testimonials">Témoignages</a>
+              <Link to="/about" className="btn-neon" data-testid="nav-contact">Me Contacter</Link>
             </div>
 
-            {/* Mobile Menu Button */}
-            <button 
+            <button
               className="md:hidden text-neon-glow"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              data-testid="mobile-menu-toggle"
             >
-              {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+              {mobileMenuOpen ? <X size={26} /> : <Menu size={26} />}
             </button>
           </div>
 
-          {/* Mobile Menu */}
           {mobileMenuOpen && (
-            <motion.div 
-              initial={{ opacity: 0, y: -20 }}
+            <motion.div
+              initial={{ opacity: 0, y: -10 }}
               animate={{ opacity: 1, y: 0 }}
               className="md:hidden mt-4 pb-4 flex flex-col gap-4"
             >
@@ -183,387 +205,349 @@ const HomePage = () => {
               <a href="#portfolio" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Portfolio</a>
               <a href="#clients" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Clients</a>
               <a href="#testimonials" className="nav-link" onClick={() => setMobileMenuOpen(false)}>Témoignages</a>
-              <Link to="/about" className="btn-neon inline-block text-center" onClick={() => setMobileMenuOpen(false)}>
-                Me Contacter
-              </Link>
+              <Link to="/about" className="btn-neon inline-block text-center" onClick={() => setMobileMenuOpen(false)}>Me Contacter</Link>
             </motion.div>
           )}
         </div>
       </nav>
 
-      {/* Hero Section with Video Background */}
-      <section className="hero-video-section">
-        {/* Video Background */}
-        <div className="hero-video-wrapper">
-          <video 
-            autoPlay 
-            loop 
-            muted
-            defaultMuted
-            playsInline
-            preload="auto"
-            className="hero-video"
-            webkit-playsinline="true"
-            data-autoplay="true"
-          >
-            <source src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/ity5x2j3_169%20logo%20reveal%20mcmailys.mp4" type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-          {/* Dark Overlay for better text visibility */}
-          <div className="hero-video-overlay"></div>
-        </div>
-
-        {/* Content Overlay */}
-        <div className="hero-content-overlay">
-          <div className="container mx-auto text-center px-6">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+      {/* Hero Section — video scrubs on scroll */}
+      <section ref={heroRef} className="hero-scroll-track" data-testid="hero-section">
+        <div className="hero-sticky">
+          <motion.div className="hero-video-wrapper" style={{ scale: heroScale }}>
+            <video
+              ref={videoRef}
+              muted
+              playsInline
+              preload="auto"
+              className="hero-video"
+              poster="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/8vevp5tb_logo%20secondaire%20mcmailys.png"
+              webkit-playsinline="true"
+              onLoadedMetadata={(e) => { setVideoDuration(e.target.duration || 0); }}
             >
-              <h1 className="text-6xl md:text-8xl font-bold mb-4 neon-text uppercase">
+              <source src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/ity5x2j3_169%20logo%20reveal%20mcmailys.mp4" type="video/mp4" />
+            </video>
+            <div className="hero-video-overlay"></div>
+          </motion.div>
+
+          <motion.div
+            className="hero-content-overlay"
+            style={{ y: heroTextY, opacity: heroTextOpacity }}
+          >
+            <div className="max-w-5xl mx-auto text-center px-6">
+              <motion.span
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: EASE }}
+                className="section-overline block mb-6"
+              >
+                Marketing digital · Communication
+              </motion.span>
+              <motion.h1
+                initial={{ opacity: 0, y: 30 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.9, ease: EASE, delay: 0.1 }}
+                className="hero-title"
+              >
                 MCMAILYS
-              </h1>
-              <h2 className="text-2xl md:text-3xl font-semibold mb-6 text-neon-glow">
-                Services en marketing digital et communication
-              </h2>
-              <p className="hero-description text-lg md:text-xl text-gray-300 mb-8 max-w-4xl mx-auto leading-relaxed">
-                Accompagnement stratégique, création de contenu web et print, design graphique, gestion et audit des réseaux sociaux, création, audit et optimisation de site internet, conseils en visibilité, gestion de la présence en ligne, image de marque.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="#portfolio" className="btn-neon">
-                  Voir Mon Travail
-                </a>
-                <Link to="/about" className="btn-outline">
-                  Me Contacter
-                </Link>
-              </div>
-            </motion.div>
-          </div>
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: EASE, delay: 0.3 }}
+                className="hero-description"
+              >
+                Accompagnement stratégique, création de contenu web et print, design graphique, gestion et audit des réseaux sociaux, optimisation de site internet et image de marque.
+              </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: EASE, delay: 0.45 }}
+                className="flex flex-col sm:flex-row gap-4 justify-center mt-10"
+              >
+                <a href="#services" className="btn-neon" data-testid="hero-portfolio-btn">Voir Mon Travail</a>
+                <Link to="/about" className="btn-outline" data-testid="hero-contact-btn">Me Contacter</Link>
+              </motion.div>
+            </div>
+          </motion.div>
+
+          <motion.div className="scroll-hint" style={{ opacity: heroTextOpacity }} aria-hidden="true">
+            <span></span>
+          </motion.div>
         </div>
       </section>
 
       {/* Services Section */}
-      <section id="services" className="py-20 px-6 bg-darker">
-        <div className="container mx-auto">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 neon-text">Ce Que Je Fais</h2>
-            <p className="text-gray-400 text-lg">Services créatifs complets pour votre marque</p>
-          </motion.div>
+      <section id="services" className="section-pad bg-darker" data-testid="services-section">
+        <div className="max-w-7xl mx-auto px-6">
+          <SectionHeader index="01" overline="Services" title="Ce Que Je Fais" subtitle="Des solutions créatives complètes pour faire rayonner votre marque." />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {services.map((service, index) => {
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16"
+          >
+            {services.map((service) => {
               const Icon = iconMap[service.icon];
               return (
-                <motion.div
-                  key={service.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="service-card"
-                >
+                <motion.div key={service.id} variants={fadeUp} className="service-card" data-testid={`service-card-${service.id}`}>
                   <div className="icon-wrapper">
-                    <Icon size={32} />
+                    <Icon size={26} strokeWidth={1.5} />
                   </div>
-                  <h3 className="text-2xl font-bold mb-3">{service.title}</h3>
-                  <p className="text-gray-400">{service.description}</p>
+                  <h3 className="card-title">{service.title}</h3>
+                  <p className="card-text">{service.description}</p>
                 </motion.div>
               );
             })}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Image Placeholder Section */}
-      <section className="py-20 px-0 md:px-6">
-        <div className="container mx-auto">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="w-full md:max-w-[90%] lg:max-w-[80%] mx-auto"
-          >
-            {/* Mobile Image */}
-            <div className="block md:hidden relative">
-              <div className="image-placeholder-wrapper relative">
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/skzaaylm_mobile%20version.png?v=2" 
-                  alt="Vos flyers digitaux" 
-                  className="w-full h-auto"
-                  style={{ objectFit: 'contain' }}
-                  loading="eager"
+      {/* Flyers digitaux Banner */}
+      <section className="section-pad px-0 md:px-6" data-testid="flyers-banner">
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+          className="w-full md:max-w-[90%] lg:max-w-[80%] mx-auto"
+        >
+          <div className="block md:hidden relative">
+            <div className="image-placeholder-wrapper relative">
+              <img
+                src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/skzaaylm_mobile%20version.png?v=2"
+                alt="Vos flyers digitaux"
+                className="w-full h-auto"
+                style={{ objectFit: "contain" }}
+                loading="lazy"
+              />
+              <Link to="/about" className="absolute bottom-8 left-1/2 transform -translate-x-1/2 w-auto" data-testid="flyers-cta-mobile">
+                <img
+                  src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/b3u756so_bouton%20flyer.png"
+                  alt="Je veux un flyer"
+                  className="h-28 w-auto hover:scale-110 transition-transform duration-300 cursor-pointer"
                 />
-                {/* CTA Button Overlay - Clickable */}
-                <Link to="/about" className="absolute bottom-8 left-1/2 transform -translate-x-1/2 w-auto">
-                  <img 
-                    src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/b3u756so_bouton%20flyer.png" 
-                    alt="Je veux un flyer"
-                    className="h-28 w-auto hover:scale-110 transition-transform duration-300 cursor-pointer"
-                  />
-                </Link>
-              </div>
+              </Link>
             </div>
-            
-            {/* Desktop/Tablet Image */}
-            <div className="hidden md:block relative">
-              <div className="image-placeholder-wrapper relative">
-                <img 
-                  src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/gmwmoriy_image%20site%20flyers.png?v=1" 
-                  alt="Vos flyers digitaux" 
-                  className="w-full h-auto rounded-2xl shadow-2xl"
-                  style={{ objectFit: 'contain' }}
-                  loading="eager"
+          </div>
+
+          <div className="hidden md:block relative">
+            <div className="image-placeholder-wrapper relative">
+              <img
+                src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/gmwmoriy_image%20site%20flyers.png?v=1"
+                alt="Vos flyers digitaux"
+                className="w-full h-auto rounded-2xl"
+                style={{ objectFit: "contain" }}
+                loading="lazy"
+              />
+              <Link to="/about" className="absolute bottom-[12%] right-[15%] lg:bottom-[22%] lg:right-[8%] w-auto" data-testid="flyers-cta-desktop">
+                <img
+                  src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/b3u756so_bouton%20flyer.png"
+                  alt="Je veux un flyer"
+                  className="h-28 lg:h-36 w-auto hover:scale-110 transition-transform duration-300 cursor-pointer"
                 />
-                {/* CTA Button Overlay - Clickable */}
-                <Link to="/about" className="absolute bottom-[12%] right-[15%] lg:bottom-[22%] lg:right-[8%] w-auto">
-                  <img 
-                    src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/b3u756so_bouton%20flyer.png" 
-                    alt="Je veux un flyer"
-                    className="h-28 lg:h-36 w-auto hover:scale-110 transition-transform duration-300 cursor-pointer"
-                  />
-                </Link>
-              </div>
+              </Link>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       </section>
 
       {/* Supports Publicitaires Slider */}
-      <section className="py-20 px-6 bg-darker">
-        <div className="container mx-auto">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 neon-text">Supports Publicitaires</h2>
-          </motion.div>
+      <section className="section-pad bg-darker" data-testid="supports-section">
+        <div className="max-w-7xl mx-auto px-6">
+          <SectionHeader index="02" overline="Print & Signalétique" title="Supports Publicitaires" align="center" />
 
-          <div className="max-w-7xl mx-auto relative">
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+            className="max-w-7xl mx-auto relative mt-12"
+          >
             <div className="pub-supports-slider-wrapper">
-              {/* Slide Content */}
-              <motion.div 
+              <motion.div
                 key={currentSlide}
-                initial={{ opacity: 0, x: 100 }}
+                initial={{ opacity: 0, x: 60 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -100 }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.5, ease: EASE }}
                 className="pub-slide-content"
               >
-                {/* Left side - Text */}
                 <div className="pub-slide-text">
-                  <h3 className="text-3xl md:text-5xl font-bold mb-6 text-white">
+                  <h3 className="text-3xl md:text-5xl font-medium mb-6 text-white tracking-tight">
                     {pubSlides[currentSlide].title}
                   </h3>
-                  <p className="text-lg md:text-xl text-gray-300 leading-relaxed whitespace-pre-line">
+                  <p className="text-base md:text-lg text-zinc-400 leading-relaxed whitespace-pre-line">
                     {pubSlides[currentSlide].text}
                   </p>
                 </div>
 
-                {/* Right side - Image */}
                 <div className={`pub-slide-image ${
-                  pubSlides[currentSlide].imageSize === 'small' ? 'image-small' : 
-                  pubSlides[currentSlide].imageSize === 'medium' ? 'image-medium' : ''
+                  pubSlides[currentSlide].imageSize === "small" ? "image-small" :
+                  pubSlides[currentSlide].imageSize === "medium" ? "image-medium" : ""
                 }`}>
-                  <img 
-                    src={pubSlides[currentSlide].image}
-                    alt={pubSlides[currentSlide].alt}
-                    className="w-full h-auto"
-                  />
+                  <img src={pubSlides[currentSlide].image} alt={pubSlides[currentSlide].alt} className="w-full h-auto" />
                 </div>
               </motion.div>
 
-              {/* Slide Indicators */}
               <div className="flex justify-center gap-2 mt-6">
                 {pubSlides.map((_, index) => (
                   <button
                     key={index}
                     onClick={() => setCurrentSlide(index)}
-                    className={`slide-indicator ${index === currentSlide ? 'active' : ''}`}
+                    className={`slide-indicator ${index === currentSlide ? "active" : ""}`}
+                    data-testid={`slide-indicator-${index}`}
                   />
                 ))}
               </div>
             </div>
 
-            {/* Navigation Buttons */}
-            <button onClick={prevSlide} className="slider-nav slider-nav-prev">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M15 18l-6-6 6-6"/>
-              </svg>
+            <button onClick={prevSlide} className="slider-nav slider-nav-prev" data-testid="slider-prev">
+              <ChevronLeft size={22} />
             </button>
-            <button onClick={nextSlide} className="slider-nav slider-nav-next">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M9 18l6-6-6-6"/>
-              </svg>
+            <button onClick={nextSlide} className="slider-nav slider-nav-next" data-testid="slider-next">
+              <ChevronRight size={22} />
             </button>
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Portfolio Section */}
-      <section id="portfolio" className="py-20 px-6">
-        <div className="container mx-auto">
+      <section id="portfolio" className="section-pad" data-testid="portfolio-section">
+        <div className="max-w-7xl mx-auto px-6">
+          <SectionHeader index="03" overline="Réalisations" title="Mon Travail" subtitle="Une sélection de projets qui illustrent mon savoir-faire." align="center" />
+
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+            className="flex flex-wrap justify-center gap-2 my-10"
           >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 neon-text">Mon Travail</h2>
-            <p className="text-gray-400 text-lg mb-8">Projets sélectionnés démontrant mon expertise</p>
-            
-            {/* Category Filter */}
-            <div className="flex flex-wrap justify-center gap-3 mb-8">
-              {categories.map(category => (
-                <button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`filter-btn ${selectedCategory === category ? 'active' : ''}`}
-                >
-                  {category}
-                </button>
-              ))}
-            </div>
+            {categories.map(category => (
+              <motion.button
+                key={category}
+                variants={fadeUp}
+                onClick={() => setSelectedCategory(category)}
+                className={`filter-btn ${selectedCategory === category ? "active" : ""}`}
+                data-testid={`filter-${category}`}
+              >
+                {category}
+              </motion.button>
+            ))}
           </motion.div>
 
-          <div className="portfolio-bento-grid">
-            {filteredPortfolio.map((item, index) => {
-              // Simple layout: first card is large, rest are normal
-              // This ensures all 9 items fit properly in a 3-column grid
-              const bentoClass = index === 0 ? 'portfolio-bento-large' : '';
-              return (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.05 }}
-                  className={`portfolio-bento-item ${bentoClass}`}
-                >
-                  <div className="portfolio-bento-image-wrapper">
-                    <img src={item.image} alt={item.title} className="portfolio-bento-image" />
-                    <div className="portfolio-bento-overlay">
-                      <h3 className="text-lg md:text-xl font-bold mb-2">{item.title}</h3>
-                      <p className="text-sm text-gray-300 mb-3">{item.description}</p>
-                      <span className="category-tag">{item.category}</span>
-                    </div>
+          <motion.div
+            key={selectedCategory}
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+            className="portfolio-bento-grid"
+          >
+            {filteredPortfolio.map((item, index) => (
+              <motion.div
+                key={item.id}
+                variants={fadeUp}
+                className={`portfolio-bento-item ${index === 0 ? "portfolio-bento-large" : ""}`}
+                data-testid={`portfolio-item-${item.id}`}
+              >
+                <div className="portfolio-bento-image-wrapper">
+                  <img src={item.image} alt={item.title} className="portfolio-bento-image" />
+                  <div className="portfolio-bento-overlay">
+                    <span className="category-tag">{item.category}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
                   </div>
-                </motion.div>
-              );
-            })}
-          </div>
+                </div>
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </section>
 
       {/* Clients Section */}
-      <section id="clients" className="py-20 px-6 bg-darker">
-        <div className="container mx-auto">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 neon-text">Ils Me Font Confiance</h2>
-            <p className="text-gray-400 text-lg">Fière de travailler avec des marques incroyables</p>
-          </motion.div>
+      <section id="clients" className="section-pad bg-darker" data-testid="clients-section">
+        <div className="max-w-7xl mx-auto px-6">
+          <SectionHeader index="04" overline="Confiance" title="Ils Me Font Confiance" subtitle="Fière d'accompagner des marques ambitieuses." align="center" />
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8 items-center max-w-7xl mx-auto justify-items-center">
-            {clientLogos.map((client, index) => (
-              <motion.div
-                key={client.id}
-                initial={{ opacity: 0, scale: 0.8 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="client-logo"
-              >
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 items-center max-w-6xl mx-auto justify-items-center mt-16"
+          >
+            {clientLogos.map((client) => (
+              <motion.div key={client.id} variants={fadeUp} className="client-logo" data-testid={`client-logo-${client.id}`}>
                 <img src={client.logo} alt={client.name} />
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Testimonials Section */}
-      <section id="testimonials" className="py-20 px-6">
-        <div className="container mx-auto">
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center mb-16"
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-4 neon-text">Avis Clients</h2>
-            <p className="text-gray-400 text-lg">Ce que les clients disent de notre collaboration</p>
-          </motion.div>
+      <section id="testimonials" className="section-pad" data-testid="testimonials-section">
+        <div className="max-w-7xl mx-auto px-6">
+          <SectionHeader index="05" overline="Témoignages" title="Avis Clients" subtitle="Ce que mes clients disent de notre collaboration." align="center" />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {testimonials.map((testimonial, index) => (
-              <motion.div
-                key={testimonial.id}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="testimonial-card"
-              >
-                <div className="flex gap-1 mb-4">
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16"
+          >
+            {testimonials.map((testimonial) => (
+              <motion.div key={testimonial.id} variants={fadeUp} className="testimonial-card" data-testid={`testimonial-${testimonial.id}`}>
+                <div className="flex gap-1 mb-5">
                   {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} size={20} fill="#f0eea5" stroke="#f0eea5" />
+                    <Star key={i} size={16} fill="#f0eea5" stroke="#f0eea5" />
                   ))}
                 </div>
-                <p className="text-gray-300 mb-6 italic">"{testimonial.content}"</p>
+                <p className="text-zinc-300 mb-6 leading-relaxed">"{testimonial.content}"</p>
                 <div>
-                  <p className="font-bold neon-text">{testimonial.name}</p>
-                  <p className="text-sm text-gray-400">{testimonial.role} at {testimonial.company}</p>
+                  <p className="font-medium text-white">{testimonial.name}</p>
+                  <p className="text-sm text-zinc-500">{testimonial.role} · {testimonial.company}</p>
                 </div>
               </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 px-6 bg-gradient-cta">
-        <div className="container mx-auto text-center">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-          >
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 neon-text">
-              Prêt à Élever Votre Marque ?
-            </h2>
-            <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
-              Collaborons et créons ensemble quelque chose d'extraordinaire
-            </p>
-            <Link to="/about" className="btn-neon-large inline-flex items-center gap-2">
-              Commencer <ArrowRight size={20} />
+      <section className="section-pad bg-gradient-cta" data-testid="cta-section">
+        <motion.div
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+          className="max-w-3xl mx-auto text-center px-6"
+        >
+          <motion.h2 variants={fadeUp} className="section-title">Prêt à élever votre marque ?</motion.h2>
+          <motion.p variants={fadeUp} className="section-sub mx-auto">
+            Collaborons et créons ensemble quelque chose d'extraordinaire.
+          </motion.p>
+          <motion.div variants={fadeUp} className="mt-10">
+            <Link to="/about" className="btn-neon-large inline-flex items-center gap-2" data-testid="cta-start-btn">
+              Commencer <ArrowUpRight size={20} />
             </Link>
           </motion.div>
-        </div>
+        </motion.div>
       </section>
 
       {/* Footer */}
-      <footer className="py-12 px-6 bg-darker border-t border-neon-glow/10">
-        <div className="container mx-auto">
-          <div className="flex flex-col items-center gap-6">
-            <img 
-              src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/8vevp5tb_logo%20secondaire%20mcmailys.png" 
-              alt="McMailys Logo" 
-              className="h-14 md:h-16 w-auto object-contain opacity-80"
-            />
-            <p className="text-gray-400 text-center">&copy; 2025 Tous droits réservés.</p>
-          </div>
+      <footer className="py-14 px-6 bg-darker border-t border-white/5" data-testid="footer">
+        <div className="max-w-7xl mx-auto flex flex-col items-center gap-6">
+          <img
+            src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/8vevp5tb_logo%20secondaire%20mcmailys.png"
+            alt="McMailys Logo"
+            className="h-12 md:h-14 w-auto object-contain opacity-70"
+          />
+          <p className="text-zinc-500 text-sm text-center">&copy; 2025 McMailys · Tous droits réservés.</p>
         </div>
       </footer>
     </div>
