@@ -1,0 +1,82 @@
+{
+  "project_name": "McMailys Portfolio",
+  "theme": "Dark",
+  "archetype": "5 (Luxury) with restrained Electric (Neon) accents - 'Épuré' variant",
+  "language": "French",
+  "color_palette": {
+    "background_primary": "#050505",
+    "background_secondary": "#111111",
+    "surface_glass": "rgba(255, 255, 255, 0.03)",
+    "border_subtle": "rgba(255, 255, 255, 0.1)",
+    "accent_neon": "#f0eea5",
+    "accent_neon_dim": "rgba(240, 238, 165, 0.2)",
+    "text_primary": "#FAFAFA",
+    "text_secondary": "#A1A1AA",
+    "text_inverse": "#050505"
+  },
+  "typography": {
+    "heading_font": "Cabinet Grotesk, sans-serif",
+    "body_font": "Manrope, sans-serif",
+    "scale": {
+      "h1": "text-5xl sm:text-6xl tracking-tight font-light",
+      "h2": "text-3xl sm:text-4xl tracking-tight font-medium",
+      "h3": "text-xl sm:text-2xl font-medium",
+      "body": "text-base leading-relaxed text-zinc-400",
+      "overline": "text-sm uppercase tracking-[0.2em] text-[#f0eea5]"
+    }
+  },
+  "spacing_and_layout": {
+    "general": "Generous spacing. Use py-24 or py-32 for section paddings to maintain the 'épuré' (minimalist/clean) feel.",
+    "bento_grid": "For 'Ce Que Je Fais' and 'Mon Travail': Use Mode A (Tetris Grid). grid-cols-1 md:grid-cols-12 gap-6 or gap-8. Mix col-span-4, col-span-8, and row-span-2 to create asymmetry.",
+    "container": "max-w-7xl mx-auto px-6"
+  },
+  "visual_enhancers": {
+    "glassmorphism": "Use backdrop-blur-xl with bg-white/5 and a 1px inner border (border-white/10) for floating headers and bento cards.",
+    "neon_usage": "Restrained! Do not use heavy, muddy background glows. Instead, use a subtle 1px border hover effect (hover:border-[#f0eea5]/50) and a very soft drop-shadow (drop-shadow-[0_0_15px_rgba(240,238,165,0.3)]) on key CTAs.",
+    "noise_texture": "Consider a fixed background div with a 2% opacity noise/grain image to kill digital flatness and enhance the luxury feel."
+  },
+  "motion_and_interactions": {
+    "engine": "framer-motion",
+    "scroll_animations": {
+      "fade_up": "initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }} viewport={{ once: true, margin: '-100px' }}",
+      "stagger_children": "Use variants. Parent: transition={{ staggerChildren: 0.1 }}. Children: initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}",
+      "parallax_subtle": "Use useScroll and useTransform for very subtle image/background movement (e.g., y: [-20, 20])."
+    },
+    "hover_effects": "Cards should have a slight lift (-translate-y-1) and border transition to the neon accent color (duration-300)."
+  },
+  "components_strategy": {
+    "navigation": "Sticky, glassmorphism header (backdrop-blur-xl bg-[#050505]/70), logo on the left, links center, CTA right. Mobile: Hamburger menu.",
+    "hero": "Video background with max bg-black/60 overlay. Text must be perfectly legible. H1 'MCMAILYS' in Cabinet Grotesk, massive but clean. Subtitle and primary CTA.",
+    "services_bento": "6 cards in an asymmetrical bento grid. Icons: lucide-react. Hover: subtle neon glow on border.",
+    "banner_flyers": "Full width or large rounded container banner. High contrast CTA overlay.",
+    "slider_supports": "Custom slider (7 slides). Use pure React state or Framer Motion for sliding animations (x: 100%, 0, -100%). Minimalist nav dots.",
+    "portfolio": "Masonry/Bento layout with category filters. Filters should be simple text buttons (active state = text-[#f0eea5]).",
+    "client_logos": "CSS Marquee or subtle grid of 12 logos. Opacity 50%, hover 100%.",
+    "testimonials": "3 cards. Minimalist quote layout. Star ratings in #f0eea5.",
+    "contact_form": "Use customized Shadcn UI components for Input, Textarea, Button. Remove default focus rings, replace with focus:border-[#f0eea5]."
+  },
+  "media_and_images": {
+    "hero_fallback": "https://images.pexels.com/photos/12623752/pexels-photo-12623752.jpeg",
+    "services_flyers": [
+      "https://images.pexels.com/photos/8166409/pexels-photo-8166409.jpeg",
+      "https://images.pexels.com/photos/6229/marketing-board-strategy.jpg"
+    ],
+    "client_logos": [
+      "https://images.pexels.com/photos/21898300/pexels-photo-21898300.jpeg",
+      "https://images.unsplash.com/photo-1777652918676-2728adac5a7f",
+      "https://images.pexels.com/photos/10142683/pexels-photo-10142683.jpeg"
+    ],
+    "testimonials_avatars": [
+      "https://images.pexels.com/photos/17685845/pexels-photo-17685845.jpeg",
+      "https://images.pexels.com/photos/12396627/pexels-photo-12396627.jpeg"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "You are writing .js files, NOT .tsx. Strip all TypeScript types from Shadcn and Framer Motion code.",
+    "Ensure all Grid items are direct children of the grid container (or the motion.div wrapper is the direct child with appropriate grid-column spans).",
+    "Apply 'data-testid' to all interactive elements (links, buttons, form inputs).",
+    "DO NOT use generic fonts like Inter, Roboto, or Open Sans for headings. Implement Cabinet Grotesk (or fallback to an available premium Google font like Outfit/Syne if Cabinet is unavailable, but prefer Cabinet).",
+    "Enforce the 'épuré' constraint: limit the neon yellow #f0eea5 to thin lines, hover states, and small accents. Do not use large colored blocks of neon.",
+    "Implement the 'fade_up' Framer Motion config provided in 'scroll_animations' for every major section entry."
+  ]
+}
