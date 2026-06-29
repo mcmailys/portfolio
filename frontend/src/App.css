@@ -233,81 +233,96 @@ nav { background: transparent; }
   background: rgba(240, 238, 165, 0.16);
 }
 
-/* Services — zigzag layout (alternating media / text) */
-.services-zigzag {
-  max-width: 1000px;
+/* Services — vertical timeline revealed on scroll */
+.timeline {
+  position: relative;
+  max-width: 760px;
   margin-left: auto;
   margin-right: auto;
-  display: flex;
-  flex-direction: column;
-  gap: 3rem;
+  padding-left: 4px;
 }
 
-.service-zig {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3rem;
-  align-items: center;
+.timeline-track {
+  position: absolute;
+  left: 27px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: rgba(240, 238, 165, 0.14);
 }
 
-.service-zig:nth-child(even) .service-zig-media { order: 2; }
-.service-zig:nth-child(even) .service-zig-body { order: 1; }
+.timeline-progress {
+  position: absolute;
+  left: 27px;
+  top: 12px;
+  width: 2px;
+  height: calc(100% - 24px);
+  background: var(--neon-glow);
+  transform-origin: top center;
+  box-shadow: 0 0 12px rgba(240, 238, 165, 0.5);
+}
 
-.service-zig-media {
+.timeline-item {
   position: relative;
-  height: 210px;
-  border-radius: 1.25rem;
-  border: 1px solid var(--border-subtle);
-  background: rgba(255, 255, 255, 0.02);
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: 1.75rem;
+  padding-bottom: 3rem;
+}
+
+.timeline-item:last-child { padding-bottom: 0; }
+
+.timeline-dot {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #0c0c0c;
+  border: 1px solid rgba(240, 238, 165, 0.4);
   display: flex;
   align-items: center;
   justify-content: center;
   color: var(--neon-glow);
-  transition: border-color 0.4s var(--ease), background 0.4s var(--ease), transform 0.4s var(--ease);
+  z-index: 1;
+  transition: background 0.4s var(--ease), box-shadow 0.4s var(--ease);
 }
 
-.service-zig:hover .service-zig-media {
-  border-color: rgba(240, 238, 165, 0.4);
-  background: rgba(240, 238, 165, 0.04);
-  transform: translateY(-4px);
+.timeline-item:hover .timeline-dot {
+  background: rgba(240, 238, 165, 0.12);
+  box-shadow: 0 0 18px rgba(240, 238, 165, 0.3);
 }
 
-.service-zig-num {
-  position: absolute;
-  top: 1.1rem;
-  left: 1.4rem;
+.timeline-content { padding-top: 0.4rem; }
+
+.timeline-num {
+  display: block;
   font-family: 'Syne', sans-serif;
-  font-size: 1.1rem;
+  font-size: 0.8rem;
   font-weight: 600;
-  color: rgba(240, 238, 165, 0.45);
-  letter-spacing: 0.1em;
+  color: rgba(240, 238, 165, 0.5);
+  letter-spacing: 0.18em;
+  margin-bottom: 0.5rem;
 }
 
-.service-zig-title {
+.timeline-title {
   font-family: 'Syne', sans-serif;
-  font-size: 1.7rem;
+  font-size: 1.5rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: #fafafa;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
 }
 
-.service-zig-desc {
-  font-size: 1rem;
+.timeline-desc {
+  font-size: 0.98rem;
   color: var(--gray-text);
   line-height: 1.65;
 }
 
-@media (max-width: 768px) {
-  .services-zigzag { gap: 2rem; }
-  .service-zig {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
-  .service-zig:nth-child(even) .service-zig-media { order: 0; }
-  .service-zig:nth-child(even) .service-zig-body { order: 0; }
-  .service-zig-media { height: 150px; }
-  .service-zig-title { font-size: 1.4rem; }
+@media (max-width: 640px) {
+  .timeline-track, .timeline-progress { left: 22px; }
+  .timeline-item { grid-template-columns: 46px 1fr; gap: 1.25rem; padding-bottom: 2.25rem; }
+  .timeline-dot { width: 46px; height: 46px; }
+  .timeline-title { font-size: 1.25rem; }
 }
 
 /* Portfolio Bento Grid */

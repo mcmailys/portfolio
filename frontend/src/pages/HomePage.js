@@ -74,6 +74,14 @@ const HomePage = () => {
   const heroTextOpacity = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
   const heroScale = useTransform(scrollYProgress, [0, 1], [1, 1.08]);
 
+  // Timeline (services) — neon line fills as the section scrolls into view
+  const servicesRef = useRef(null);
+  const { scrollYProgress: svcProgress } = useScroll({
+    target: servicesRef,
+    offset: ["start 75%", "end 65%"]
+  });
+  const lineScale = useSpring(svcProgress, { stiffness: 80, damping: 26, mass: 0.3 });
+
   useMotionValueEvent(smoothProgress, "change", (v) => {
     const vid = videoRef.current;
     if (vid && videoDuration) {
@@ -319,23 +327,24 @@ const HomePage = () => {
           <SectionHeader index="01" overline="Services" title="Ce Que Je Fais" subtitle="Des solutions créatives complètes pour faire rayonner votre marque." />
 
           <motion.div
+            ref={servicesRef}
             variants={stagger}
             initial="hidden"
             whileInView="visible"
             viewport={viewport}
-            className="services-zigzag mt-16"
+            className="timeline mt-16"
           >
+            <div className="timeline-track"></div>
+            <motion.div className="timeline-progress" style={{ scaleY: lineScale }}></motion.div>
             {services.map((service, i) => {
               const Icon = iconMap[service.icon];
               return (
-                <motion.div key={service.id} variants={fadeUp} className="service-zig" data-testid={`service-card-${service.id}`}>
-                  <div className="service-zig-media">
-                    <span className="service-zig-num">{String(i + 1).padStart(2, "0")}</span>
-                    <Icon size={40} strokeWidth={1.25} />
-                  </div>
-                  <div className="service-zig-body">
-                    <h3 className="service-zig-title">{service.title}</h3>
-                    <p className="service-zig-desc">{service.description}</p>
+                <motion.div key={service.id} variants={fadeUp} className="timeline-item" data-testid={`service-card-${service.id}`}>
+                  <div className="timeline-dot"><Icon size={20} strokeWidth={1.5} /></div>
+                  <div className="timeline-content">
+                    <span className="timeline-num">{String(i + 1).padStart(2, "0")}</span>
+                    <h3 className="timeline-title">{service.title}</h3>
+                    <p className="timeline-desc">{service.description}</p>
                   </div>
                 </motion.div>
               );

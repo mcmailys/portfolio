@@ -1,0 +1,42 @@
+{
+  "summary": "Verified the new scroll-reveal timeline for the 'Ce Que Je Fais' (Services) section on desktop (1280x800) and mobile (390x844). All 6 timeline items render with correct testids, the neon progress line is bound to scroll and animates (scaleY 0.21 -> 0.69 -> 0.97 across scroll positions), and no JS/pageerror was thrown by the new useScroll(servicesRef)/useSpring hook. Full regression on hero video attrs, portfolio (9), filter Design Graphique (9->3) and Tous (->9), clients (12), testimonials (3), supports slider (7 indicators + next/prev), nav buttons, nav-contact -> /#/about, scroll-progress growth and footer all PASS.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Services timeline (desktop & mobile)", "issues": ["Layout is clean and aesthetically consistent with the rest of the site. Description below."]}
+    ]
+  },
+  "timeline_rendering_description": "Desktop (1280x800): a single centered column (max-width 760px) hosting a vertical faint track at left:27px with a brighter neon line (.timeline-progress, transform-origin top) overlaid on top, scaling vertically from 0 toward 1 as the section is scrolled through (observed matrix scaleY values 0.21 -> 0.69 -> 0.97). 6 rows (.timeline-item) are stacked vertically in a 56px | 1fr grid: left column shows a 56px neon-bordered circle (.timeline-dot) with the service icon (palette, share, printer, etc.), right column shows .timeline-num (01..06) above .timeline-title and .timeline-desc. Dot bounding boxes confirmed x=264, width=56, with regular vertical spacing (delta ~153-179px between dots). Mobile (390x844): same structure adapts to 46px dot column with the line at left:22px; all 6 items remain visible and readable, text wraps within the right column. Fade-up animation runs on each row via framer-motion variants.",
+  "hooks_health": "useScroll(servicesRef)/useSpring mounts cleanly. Only console output is a soft framer-motion advisory ('container should have non-static position') and an unrelated rrweb info warning - no errors, no pageerror events.",
+  "regression": {
+    "hero-scroll-track (class)": true,
+    "hero video": "muted=true, autoplay=false, controls=false, playsInline=true, pointer-events:none",
+    "portfolio_items": 9,
+    "filter_design_graphique": 3,
+    "filter_tous": 9,
+    "clients": 12,
+    "testimonials": 3,
+    "supports_indicators": 7,
+    "supports_next_prev": true,
+    "nav_buttons_no_blank": true,
+    "nav_contact_routes_to_about": true,
+    "scroll_progress_grows": "scaleX 0.50 -> 0.70 on scroll"
+  },
+  "note_on_testids_in_request": "Review request listed 'support-slide-/support-next/support-prev/support-indicator-' testids but actual implementation uses 'slide-indicator-*', 'slider-next', 'slider-prev'. Both viewports verified using the actual selectors - slider works.",
+  "test_report_links": [],
+  "action_items": [
+    "(Optional / cosmetic) Suppress framer-motion warning 'container should have non-static position' on the servicesRef container - .timeline already has position:relative in CSS so the warning likely originates from the inner motion progress div; harmless but can be silenced by ensuring the useScroll target ref points at a relatively-positioned wrapper."
+  ],
+  "critical_code_review_comments": [
+    "HomePage.js is ~600+ lines; consider splitting Services/Hero/Portfolio/Supports into sub-components for maintainability.",
+    "Two separate useScroll calls (pageProgress + svcProgress) plus useSpring instances - fine for now but watch perf on low-end mobiles."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100%"},
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Services section is now a scroll-reveal vertical timeline with 6 rows (.timeline-item, data-testid service-card-1..6). The neon progress line is .timeline-progress driven by useSpring(useScroll({target:servicesRef, offset:['start 75%','end 65%']})) - scaleY animates on scroll. Supports slider uses 'slide-indicator-*' / 'slider-next' / 'slider-prev' testids (not 'support-*'). Hero uses class .hero-scroll-track, not a testid."
+}
