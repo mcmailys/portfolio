@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform, useMotionValueEvent, useSpring } from "framer-motion";
 import {
   Palette, Share2, Printer, TrendingUp, Instagram, Target,
-  Menu, X, Star, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight
+  Menu, X, Star, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Ghost
 } from "lucide-react";
 import { services, portfolioItems, clientLogos, testimonials } from "../mock";
 import { FlyersWheel } from "../components/FlyersWheel";
@@ -282,7 +282,7 @@ const HomePage = () => {
         className="flex flex-col sm:flex-row gap-4 justify-center mt-10"
       >
         <button onClick={() => scrollToSection("services")} className="btn-neon" data-testid="hero-portfolio-btn">Voir Mon Travail</button>
-        <Link to="/about" className="btn-outline" data-testid="hero-contact-btn">Me Contacter</Link>
+        <button onClick={() => scrollToSection("contact")} className="btn-outline" data-testid="hero-contact-btn">Me Contacter</button>
       </motion.div>
     </div>
   );
@@ -309,7 +309,7 @@ const HomePage = () => {
               <button onClick={() => scrollToSection("portfolio")} className="nav-link" data-testid="nav-portfolio">Portfolio</button>
               <button onClick={() => scrollToSection("clients")} className="nav-link" data-testid="nav-clients">Clients</button>
               <button onClick={() => scrollToSection("testimonials")} className="nav-link" data-testid="nav-testimonials">Témoignages</button>
-              <Link to="/about" className="btn-neon" data-testid="nav-contact">Me Contacter</Link>
+              <button onClick={() => scrollToSection("contact")} className="btn-neon" data-testid="nav-contact">Me Contacter</button>
             </div>
 
             <button
@@ -331,7 +331,7 @@ const HomePage = () => {
               <button onClick={() => scrollToSection("portfolio")} className="nav-link" data-testid="mobile-nav-portfolio">Portfolio</button>
               <button onClick={() => scrollToSection("clients")} className="nav-link" data-testid="mobile-nav-clients">Clients</button>
               <button onClick={() => scrollToSection("testimonials")} className="nav-link" data-testid="mobile-nav-testimonials">Témoignages</button>
-              <Link to="/about" className="btn-neon inline-block text-center" onClick={() => setMobileMenuOpen(false)}>Me Contacter</Link>
+              <button onClick={() => scrollToSection("contact")} className="btn-neon inline-block text-center" data-testid="mobile-nav-contact">Me Contacter</button>
             </motion.div>
           )}
         </div>
@@ -592,7 +592,7 @@ const HomePage = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="section-pad bg-gradient-cta" data-testid="cta-section">
+      <section id="contact" className="section-pad bg-gradient-cta" data-testid="cta-section">
         <motion.div
           variants={stagger}
           initial="hidden"
@@ -602,12 +602,15 @@ const HomePage = () => {
         >
           <motion.h2 variants={fadeUp} className="section-title">Prêt à élever votre marque ?</motion.h2>
           <motion.p variants={fadeUp} className="section-sub mx-auto">
-            Collaborons et créons ensemble quelque chose d'extraordinaire.
+            Suivez mon travail et écrivez-moi directement sur mes réseaux.
           </motion.p>
-          <motion.div variants={fadeUp} className="mt-10">
-            <Link to="/about" className="btn-neon-large inline-flex items-center gap-2" data-testid="cta-start-btn">
-              Commencer <ArrowUpRight size={20} />
-            </Link>
+          <motion.div variants={fadeUp} className="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="https://instagram.com/mailys_ia" target="_blank" rel="noopener noreferrer" className="btn-neon-large inline-flex items-center gap-2 justify-center" data-testid="cta-instagram">
+              <Instagram size={20} /> @mailys_ia
+            </a>
+            <a href="https://snapchat.com/add/mcmailys" target="_blank" rel="noopener noreferrer" className="btn-outline inline-flex items-center gap-2 justify-center" data-testid="cta-snapchat">
+              <Ghost size={20} /> mcmailys
+            </a>
           </motion.div>
         </motion.div>
       </section>
