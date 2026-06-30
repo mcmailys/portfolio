@@ -6,6 +6,15 @@ import {
   Menu, X, Star, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight
 } from "lucide-react";
 import { services, portfolioItems, clientLogos, testimonials } from "../mock";
+import { FlyersWheel } from "../components/FlyersWheel";
+
+const flyers = [
+  { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/dpprlopq_Velvet%20mtrs.png", title: "Velvet MTRS" },
+  { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/nosyqra1_jums%20meca%20fd.png", title: "Jums'Meca" },
+  { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/wo488xzs_ARS59-2.png", title: "ARS59" },
+  { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/aeuhml79_speed%20depannage4.png", title: "Speed Cars" },
+  { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/4i86sict_vente%20au%20kilo%202.png", title: "Big Lot 62" }
+];
 
 const iconMap = {
   Palette, Share2, Printer, TrendingUp, Instagram, Target
@@ -353,59 +362,20 @@ const HomePage = () => {
         </div>
       </section>
 
-      {/* Flyers digitaux Banner */}
-      <section className="section-pad px-0 md:px-6" data-testid="flyers-banner">
-        <motion.div
-          variants={fadeUp}
-          initial="hidden"
-          whileInView="visible"
-          viewport={viewport}
-          className="w-full md:max-w-[90%] lg:max-w-[80%] mx-auto"
-        >
-          <div className="block md:hidden relative">
-            <div className="image-placeholder-wrapper relative">
-              <img
-                src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/skzaaylm_mobile%20version.png?v=2"
-                alt="Vos flyers digitaux"
-                className="w-full h-auto"
-                style={{ objectFit: "contain" }}
-                loading="lazy"
-              />
-              <Link to="/about" className="absolute bottom-8 left-1/2 transform -translate-x-1/2 w-auto" data-testid="flyers-cta-mobile">
-                <img
-                  src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/b3u756so_bouton%20flyer.png"
-                  alt="Je veux un flyer"
-                  className="h-28 w-auto hover:scale-110 transition-transform duration-300 cursor-pointer"
-                />
-              </Link>
-            </div>
-          </div>
-
-          <div className="hidden md:block relative">
-            <div className="image-placeholder-wrapper relative">
-              <img
-                src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/gmwmoriy_image%20site%20flyers.png?v=1"
-                alt="Vos flyers digitaux"
-                className="w-full h-auto rounded-2xl"
-                style={{ objectFit: "contain" }}
-                loading="lazy"
-              />
-              <Link to="/about" className="absolute bottom-[12%] right-[15%] lg:bottom-[22%] lg:right-[8%] w-auto" data-testid="flyers-cta-desktop">
-                <img
-                  src="https://customer-assets.emergentagent.com/job_design-hub-64/artifacts/b3u756so_bouton%20flyer.png"
-                  alt="Je veux un flyer"
-                  className="h-28 lg:h-36 w-auto hover:scale-110 transition-transform duration-300 cursor-pointer"
-                />
-              </Link>
-            </div>
-          </div>
-        </motion.div>
+      {/* Flyers Digitaux — roue / coverflow */}
+      <section id="flyers" className="section-pad flyers-section" data-testid="flyers-section">
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
+          <SectionHeader index="02" overline="Flyers Digitaux" title="Visuels Impactants" align="center" subtitle="Des créations qui claquent, pensées pour stopper le scroll et marquer les esprits." />
+        </div>
+        <div className="mt-12 relative z-10">
+          <FlyersWheel flyers={flyers} />
+        </div>
       </section>
 
       {/* Supports Publicitaires Slider */}
       <section className="section-pad bg-darker" data-testid="supports-section">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeader index="02" overline="Print & Signalétique" title="Supports Publicitaires" align="center" />
+          <SectionHeader index="03" overline="Print & Signalétique" title="Supports Publicitaires" align="center" />
 
           <motion.div
             variants={fadeUp}
@@ -464,7 +434,7 @@ const HomePage = () => {
       {/* Portfolio Section */}
       <section id="portfolio" className="section-pad" data-testid="portfolio-section">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeader index="03" overline="Réalisations" title="Mon Travail" subtitle="Une sélection de projets qui illustrent mon savoir-faire." align="center" />
+          <SectionHeader index="04" overline="Réalisations" title="Mon Travail" subtitle="Une sélection de projets qui illustrent mon savoir-faire." align="center" />
 
           <motion.div
             variants={stagger}
@@ -518,7 +488,7 @@ const HomePage = () => {
       {/* Clients Section */}
       <section id="clients" className="section-pad bg-darker" data-testid="clients-section">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeader index="04" overline="Confiance" title="Ils Me Font Confiance" subtitle="Fière d'accompagner des marques ambitieuses." align="center" />
+          <SectionHeader index="05" overline="Confiance" title="Ils Me Font Confiance" subtitle="Fière d'accompagner des marques ambitieuses." align="center" />
 
           <motion.div
             variants={stagger}
@@ -539,7 +509,7 @@ const HomePage = () => {
       {/* Testimonials Section */}
       <section id="testimonials" className="section-pad" data-testid="testimonials-section">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeader index="05" overline="Témoignages" title="Avis Clients" subtitle="Ce que mes clients disent de notre collaboration." align="center" />
+          <SectionHeader index="06" overline="Témoignages" title="Avis Clients" subtitle="Ce que mes clients disent de notre collaboration." align="center" />
 
           <motion.div
             variants={stagger}
