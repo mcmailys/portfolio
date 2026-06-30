@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 
@@ -138,8 +138,33 @@ const forceAutoplay = (el) => { if (el) { el.muted = true; const p = el.play(); 
 
 const RowMedia = ({ item }) => {
   const src = item.image || item.video;
-  if (isVideo(src)) {
-    return <video className="pf-row-media" src={src} muted loop autoPlay playsInline webkit-playsinline="true" preload="auto" ref={forceAutoplay} />;
+  const ref = useRef(null);
+  const video = isVideo(src);
+  useEffect(() => {
+    if (!video) return undefined;
+    const v = ref.current;
+    if (!v) return undefined;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    const tryPlay = () => { const p = v.play(); if (p) p.catch(() => {}); };
+    tryPlay();
+    v.addEventListener("loadeddata", tryPlay);
+    v.addEventListener("canplay", tryPlay);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) tryPlay(); }),
+      { threshold: 0.1 }
+    );
+    io.observe(v);
+    return () => {
+      io.disconnect();
+      v.removeEventListener("loadeddata", tryPlay);
+      v.removeEventListener("canplay", tryPlay);
+    };
+  }, [video, src]);
+
+  if (video) {
+    return <video className="pf-row-media" ref={ref} src={src} muted loop autoPlay playsInline webkit-playsinline="true" preload="auto" controls={false} disablePictureInPicture />;
   }
   return <img className="pf-row-media" src={src} alt={item.title || ""} loading="lazy" />;
 };

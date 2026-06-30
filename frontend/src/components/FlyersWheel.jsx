@@ -5,6 +5,45 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 const TWEEN_FACTOR_BASE = 0.46;
 const clamp = (n, min, max) => Math.min(Math.max(n, min), max);
 
+const AutoVideo = ({ src }) => {
+  const ref = useRef(null);
+  useEffect(() => {
+    const v = ref.current;
+    if (!v) return undefined;
+    v.muted = true;
+    v.defaultMuted = true;
+    v.setAttribute("muted", "");
+    const tryPlay = () => { const p = v.play(); if (p) p.catch(() => {}); };
+    tryPlay();
+    v.addEventListener("loadeddata", tryPlay);
+    v.addEventListener("canplay", tryPlay);
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => { if (e.isIntersecting) tryPlay(); }),
+      { threshold: 0.1 }
+    );
+    io.observe(v);
+    return () => {
+      io.disconnect();
+      v.removeEventListener("loadeddata", tryPlay);
+      v.removeEventListener("canplay", tryPlay);
+    };
+  }, []);
+  return (
+    <video
+      ref={ref}
+      src={src}
+      autoPlay
+      loop
+      muted
+      playsInline
+      preload="auto"
+      webkit-playsinline="true"
+      disablePictureInPicture
+      controls={false}
+    />
+  );
+};
+
 export const FlyersWheel = ({ flyers }) => {
   const [emblaRef, emblaApi] = useEmblaCarousel({
     loop: true,
@@ -85,16 +124,7 @@ export const FlyersWheel = ({ flyers }) => {
             <div className="flyer-wheel-slide" key={i} data-testid={`flyer-slide-${i}`}>
               <div className="flyer-card-inner">
                 {flyer.video ? (
-                  <video
-                    src={flyer.video}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="auto"
-                    webkit-playsinline="true"
-                    ref={(el) => { if (el) { el.muted = true; const p = el.play(); if (p) p.catch(() => {}); } }}
-                  />
+                  <AutoVideo src={flyer.video} />
                 ) : (
                   <img src={flyer.image} alt={flyer.title || `Flyer ${i + 1}`} draggable="false" />
                 )}
