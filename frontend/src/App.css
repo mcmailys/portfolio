@@ -177,7 +177,10 @@ nav { background: transparent; }
   font-weight: 700;
   font-size: 1.05rem;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
   border: 1px solid var(--neon-glow);
 }
@@ -195,7 +198,10 @@ nav { background: transparent; }
   font-weight: 600;
   font-size: 0.95rem;
   text-decoration: none;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
   transition: all 0.3s var(--ease);
   border: 1px solid rgba(255, 255, 255, 0.2);
 }
@@ -653,10 +659,13 @@ nav { background: transparent; }
 .pf-bento {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  grid-template-rows: repeat(2, clamp(190px, 21vw, 290px));
+  grid-template-rows: repeat(5, clamp(95px, 11vw, 155px));
   grid-template-areas:
-    "v1 v2 v3 v5"
-    "v1 v2 v4 v5";
+    "v1 v3 v5 v7"
+    "v1 v3 v5 v7"
+    "v1 v4 v5 v8"
+    "v2 v4 v6 v8"
+    "v2 v4 v6 v8";
   gap: 1.25rem;
 }
 .pf-bento-cell {
@@ -671,6 +680,9 @@ nav { background: transparent; }
 .pf-bento-2 { grid-area: v3; }
 .pf-bento-3 { grid-area: v4; }
 .pf-bento-4 { grid-area: v5; }
+.pf-bento-5 { grid-area: v6; }
+.pf-bento-6 { grid-area: v7; }
+.pf-bento-7 { grid-area: v8; }
 .pf-bento-media {
   display: block;
   width: 100%;

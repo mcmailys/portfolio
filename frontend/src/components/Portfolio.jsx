@@ -129,7 +129,10 @@ export const portfolioCategories = [
       { video: `${process.env.PUBLIC_URL}/media/pap2.mp4` },
       { video: `${process.env.PUBLIC_URL}/media/pap3.mp4` },
       { video: `${process.env.PUBLIC_URL}/media/pap4.mp4` },
-      { video: `${process.env.PUBLIC_URL}/media/pap5.mp4` }
+      { video: `${process.env.PUBLIC_URL}/media/pap5.mp4` },
+      { video: `${process.env.PUBLIC_URL}/media/pap6.mp4` },
+      { video: `${process.env.PUBLIC_URL}/media/pap7.mp4` },
+      { video: `${process.env.PUBLIC_URL}/media/pap8.mp4` }
     ]
   }
 ];
