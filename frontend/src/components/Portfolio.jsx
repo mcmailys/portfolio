@@ -121,7 +121,7 @@ export const portfolioCategories = [
   {
     id: "papeterie",
     overline: "Print",
-    title: "Papeterie",
+    title: "Petits Formats",
     clickable: false,
     layout: "bento",
     items: [
