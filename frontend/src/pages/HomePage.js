@@ -9,7 +9,7 @@ import { services, portfolioItems, clientLogos, testimonials } from "../mock";
 import { FlyersWheel } from "../components/FlyersWheel";
 
 const flyers = [
-  { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/dpprlopq_Velvet%20mtrs.png", title: "Velvet MTRS" },
+  { video: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/8cncu6jw_Velvet%20mtrs%20fond.mp4", title: "Velvet MTRS" },
   { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/nosyqra1_jums%20meca%20fd.png", title: "Jums'Meca" },
   { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/wo488xzs_ARS59-2.png", title: "ARS59" },
   { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/aeuhml79_speed%20depannage4.png", title: "Speed Cars" },

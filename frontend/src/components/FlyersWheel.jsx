@@ -84,7 +84,19 @@ export const FlyersWheel = ({ flyers }) => {
           {flyers.map((flyer, i) => (
             <div className="flyer-wheel-slide" key={i} data-testid={`flyer-slide-${i}`}>
               <div className="flyer-card-inner">
-                <img src={flyer.image} alt={flyer.title || `Flyer ${i + 1}`} draggable="false" />
+                {flyer.video ? (
+                  <video
+                    src={flyer.video}
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                    preload="auto"
+                    webkit-playsinline="true"
+                  />
+                ) : (
+                  <img src={flyer.image} alt={flyer.title || `Flyer ${i + 1}`} draggable="false" />
+                )}
               </div>
             </div>
           ))}
