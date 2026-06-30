@@ -5,7 +5,7 @@ import {
   Palette, Share2, Printer, TrendingUp, Instagram, Target,
   Menu, X, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Ghost
 } from "lucide-react";
-import { services } from "../mock";
+import { services, clientLogos } from "../mock";
 import { FlyersWheel } from "../components/FlyersWheel";
 import { SnapPhone } from "../components/SnapPhone";
 import { Portfolio } from "../components/Portfolio";
@@ -303,6 +303,7 @@ const HomePage = () => {
             <div className="hidden md:flex items-center gap-10">
               <button onClick={() => scrollToSection("services")} className="nav-link" data-testid="nav-services">Services</button>
               <button onClick={() => scrollToSection("portfolio")} className="nav-link" data-testid="nav-portfolio">Portfolio</button>
+              <button onClick={() => scrollToSection("clients")} className="nav-link" data-testid="nav-clients">Clients</button>
               <button onClick={() => scrollToSection("contact")} className="btn-neon" data-testid="nav-contact">Me Contacter</button>
             </div>
 
@@ -323,6 +324,7 @@ const HomePage = () => {
             >
               <button onClick={() => scrollToSection("services")} className="nav-link" data-testid="mobile-nav-services">Services</button>
               <button onClick={() => scrollToSection("portfolio")} className="nav-link" data-testid="mobile-nav-portfolio">Portfolio</button>
+              <button onClick={() => scrollToSection("clients")} className="nav-link" data-testid="mobile-nav-clients">Clients</button>
               <button onClick={() => scrollToSection("contact")} className="btn-neon inline-block text-center" data-testid="mobile-nav-contact">Me Contacter</button>
             </motion.div>
           )}
@@ -503,6 +505,27 @@ const HomePage = () => {
           <div className="mt-16">
             <Portfolio />
           </div>
+        </div>
+      </section>
+
+      {/* Clients Section */}
+      <section id="clients" className="section-pad bg-darker" data-testid="clients-section">
+        <div className="max-w-7xl mx-auto px-6">
+          <SectionHeader index="06" overline="Confiance" title="Ils Me Font Confiance" subtitle="Fière d'accompagner des marques ambitieuses." align="center" />
+
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 items-center max-w-6xl mx-auto justify-items-center mt-16"
+          >
+            {clientLogos.map((client) => (
+              <motion.div key={client.id} variants={fadeUp} className="client-logo" data-testid={`client-logo-${client.id}`}>
+                <img src={client.logo} alt={client.name} />
+              </motion.div>
+            ))}
+          </motion.div>
         </div>
       </section>
 
