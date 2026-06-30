@@ -1417,6 +1417,20 @@ html { scroll-behavior: smooth; }
 }
 .snap-bubble-text strong { color: #fafafa; font-weight: 600; }
 
+.snap-bubble-mockups {
+  display: flex;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+.snap-bubble-mockups img {
+  width: 150px;
+  max-width: 38%;
+  height: auto;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(240, 238, 165, 0.2);
+}
+
 @media (max-width: 640px) {
   .snap-bubble { margin-top: 2rem; padding: 1.3rem 1.4rem; }
   .snap-bubble-text { font-size: 0.92rem; }

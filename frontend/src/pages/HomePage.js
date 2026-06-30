@@ -427,8 +427,12 @@ const HomePage = () => {
           <div className="snap-bubble snap-bubble-below" data-testid="snap-interactive-bubble">
             <span className="snap-bubble-badge">Filtres Interactifs</span>
             <p className="snap-bubble-text">
-              Offrez à vos clients de <strong>petits jeux</strong> autour de votre entreprise — classement de vos plats pour les restos, quiz, défis… De quoi <strong>booster l'engagement</strong> et fédérer votre communauté. On crée vos <strong>filtres Snapchat customisés</strong>.
+              Et si vos clients <strong>jouaient</strong> avec votre marque ? Mini-jeux, quiz, « quel plat es-tu ? »… des expériences ludiques qui transforment vos visiteurs en <strong>ambassadeurs</strong> et font vivre votre communauté. Des <strong>filtres Snapchat sur-mesure</strong>, pensés pour votre univers.
             </p>
+            <div className="snap-bubble-mockups" data-testid="snap-interactive-mockups">
+              <img src={`${process.env.PUBLIC_URL}/media/filtre-interactif-1.webp`} alt="Exemple de filtre interactif — classement de plats" loading="lazy" data-testid="snap-mockup-1" />
+              <img src={`${process.env.PUBLIC_URL}/media/filtre-interactif-2.webp`} alt="Exemple de filtre interactif — je partage / je dévore" loading="lazy" data-testid="snap-mockup-2" />
+            </div>
           </div>
         </div>
       </section>
