@@ -44,6 +44,7 @@ export const portfolioCategories = [
       {
         title: "Sustainable Construction Solutions",
         image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/q26wqfdx_Capture%20d%27%C3%A9cran%202026-06-30%20155312.png",
+        pdf: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/w8iq5ne1_Charte%20Graphique%20SCS-avec%20compression.pdf",
         images: []
       }
     ]
