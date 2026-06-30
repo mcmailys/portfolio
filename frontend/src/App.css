@@ -712,9 +712,6 @@ nav { background: transparent; }
   width: max-content;
   animation: proflyers-scroll 45s linear infinite;
 }
-.proflyers-marquee:hover .proflyers-track {
-  animation-play-state: paused;
-}
 .proflyers-card {
   flex: 0 0 auto;
   height: clamp(280px, 32vw, 420px);
