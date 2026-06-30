@@ -256,18 +256,34 @@ const CharteGrid = ({ cat }) => {
             className={`pf-card pf-card-link ${active === i ? "pf-card-active" : ""}`}
             data-testid={`portfolio-${cat.id}-item-${i}`}
           >
-            <button
-              type="button"
-              className="pf-card-inner"
-              onClick={() => setActive(active === i ? null : i)}
-              data-testid={`portfolio-${cat.id}-btn-${i}`}
-            >
-              <MediaThumb item={item} ratio={cat.ratio} />
-              <div className="pf-caption">
-                <span className="pf-caption-title">{item.title}</span>
-                <span className="pf-caption-cta">{active === i ? "Fermer" : "Consulter"}</span>
-              </div>
-            </button>
+            {item.pdf ? (
+              <a
+                href={item.pdf}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="pf-card-inner"
+                data-testid={`portfolio-${cat.id}-link-${i}`}
+              >
+                <MediaThumb item={item} ratio={cat.ratio} />
+                <div className="pf-caption">
+                  <span className="pf-caption-title">{item.title}</span>
+                  <span className="pf-caption-cta">Consulter</span>
+                </div>
+              </a>
+            ) : (
+              <button
+                type="button"
+                className="pf-card-inner"
+                onClick={() => setActive(active === i ? null : i)}
+                data-testid={`portfolio-${cat.id}-btn-${i}`}
+              >
+                <MediaThumb item={item} ratio={cat.ratio} />
+                <div className="pf-caption">
+                  <span className="pf-caption-title">{item.title}</span>
+                  <span className="pf-caption-cta">{active === i ? "Fermer" : "Consulter"}</span>
+                </div>
+              </button>
+            )}
           </motion.div>
         ))}
       </div>
