@@ -9,6 +9,7 @@ import { services, clientLogos, testimonials } from "../mock";
 import { FlyersWheel } from "../components/FlyersWheel";
 import { SnapPhone } from "../components/SnapPhone";
 import { Portfolio } from "../components/Portfolio";
+import { ProFlyers } from "../components/ProFlyers";
 
 const snapPhone = "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/ytni8nmk_image.png";
 const snapFilters = [
@@ -392,6 +393,13 @@ const HomePage = () => {
         </div>
         <div className="mt-12 relative z-10">
           <FlyersWheel flyers={flyers} />
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10 mt-24">
+          <SectionHeader index="02·B" overline="Communication B2B" title="Flyers Professionnels" align="center" subtitle="Des supports plus sobres et corporate, pensés pour les entreprises et les pros." />
+        </div>
+        <div className="mt-12 relative z-10">
+          <ProFlyers />
         </div>
       </section>
 
