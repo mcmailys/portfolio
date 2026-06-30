@@ -20,7 +20,7 @@ export const ProFlyers = () => {
       <div className="proflyers-track">
         {loop.map((src, i) => (
           <div className="proflyers-card" key={i} data-testid={`proflyer-${i}`}>
-            <img src={src} alt={`Flyer professionnel ${(i % proFlyers.length) + 1}`} loading="lazy" />
+            <img src={src} alt={`Flyer professionnel ${(i % proFlyers.length) + 1}`} decoding="async" />
           </div>
         ))}
       </div>

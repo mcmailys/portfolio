@@ -703,14 +703,13 @@ nav { background: transparent; }
 .proflyers-marquee {
   width: 100%;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 .proflyers-track {
   display: flex;
   gap: 1.5rem;
   width: max-content;
   animation: proflyers-scroll 45s linear infinite;
+  will-change: transform;
 }
 .proflyers-card {
   flex: 0 0 auto;
@@ -729,6 +728,9 @@ nav { background: transparent; }
 @keyframes proflyers-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+@media (max-width: 640px) {
+  .proflyers-card { height: 200px; }
 }
 
 /* Bâches — rows: image + video same height, natural widths */
