@@ -9,7 +9,6 @@ const proFlyers = [
   `${process.env.PUBLIC_URL}/media/pro4.webp`,
   `${process.env.PUBLIC_URL}/media/pro5.webp`,
   `${process.env.PUBLIC_URL}/media/pro6.webp`,
-  `${process.env.PUBLIC_URL}/media/pro7.webp`,
   `${process.env.PUBLIC_URL}/media/pro8.webp`,
   `${process.env.PUBLIC_URL}/media/pro9.webp`,
   `${process.env.PUBLIC_URL}/media/pro10.webp`
