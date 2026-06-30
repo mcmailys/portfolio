@@ -928,23 +928,26 @@ html { scroll-behavior: smooth; }
   background: #000;
 }
 
-.snap-filter {
+.snap-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s var(--ease);
+}
+.snap-slide.active { opacity: 1; }
+
+.snap-bg-img,
+.snap-filter-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  opacity: 0;
-  transform: scale(1.04);
-  transition: opacity 0.8s var(--ease), transform 1.2s var(--ease);
+  object-fit: cover;
   user-select: none;
   -webkit-user-drag: none;
 }
-
-.snap-filter.active {
-  opacity: 1;
-  transform: scale(1);
-}
+.snap-bg-img { z-index: 0; }
+.snap-filter-img { z-index: 1; }
 
 /* Animated Snapchat ghosts around the title */
 .snap-header-wrap { position: relative; }
