@@ -17,6 +17,12 @@ const snapFilters = [
   "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/6vyrszc2_DOUBZ%20DEPANNAGE%203.png"
 ];
 
+const SnapGhost = () => (
+  <svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+    <path d="M16 3c-5 0-8 3.6-8 8.2v8.3c0 1-.6 1.4-1.6 1.6-1 .2-2 .4-2 1.2 0 .7.9 1 2 1.4 1.4.5 2 .9 2 1.7 0 .9 1 1.3 2.2 1.3.8 0 1.4-.3 2.3-.3 1 0 2 1 3.1 1s2.1-1 3.1-1c.9 0 1.5.3 2.3.3 1.2 0 2.2-.4 2.2-1.3 0-.8.6-1.2 2-1.7 1.1-.4 2-.7 2-1.4 0-.8-1-1-2-1.2-1-.2-1.6-.6-1.6-1.6v-8.3C24 6.6 21 3 16 3z" />
+  </svg>
+);
+
 const flyers = [
   { video: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/8cncu6jw_Velvet%20mtrs%20fond.mp4", title: "Velvet MTRS" },
   { video: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/h5nocdla_Velvet%20mtrs%20fond_4.mp4", title: "Jums'Meca" },
@@ -384,7 +390,13 @@ const HomePage = () => {
       {/* Filtres Snapchat — engagement */}
       <section id="snap" className="section-pad snap-section" data-testid="snap-section">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeader index="03" overline="Réseaux sociaux" title="Filtres Snapchat" align="center" subtitle="Des filtres personnalisés qui créent de l'engagement et propulsent la visibilité de votre marque auprès de votre communauté." />
+          <div className="snap-header-wrap">
+            <span className="snap-ghost snap-ghost-1" data-testid="snap-ghost-1"><SnapGhost /></span>
+            <span className="snap-ghost snap-ghost-2" data-testid="snap-ghost-2"><SnapGhost /></span>
+            <span className="snap-ghost snap-ghost-3" data-testid="snap-ghost-3"><SnapGhost /></span>
+            <span className="snap-ghost snap-ghost-4" data-testid="snap-ghost-4"><SnapGhost /></span>
+            <SectionHeader index="03" overline="Réseaux sociaux" title="Filtres Snapchat" align="center" subtitle="Des filtres personnalisés qui créent de l'engagement et propulsent la visibilité de votre marque auprès de votre communauté." />
+          </div>
           <motion.div
             variants={fadeUp}
             initial="hidden"

@@ -933,7 +933,7 @@ html { scroll-behavior: smooth; }
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   opacity: 0;
   transform: scale(1.04);
   transition: opacity 0.8s var(--ease), transform 1.2s var(--ease);
@@ -944,4 +944,34 @@ html { scroll-behavior: smooth; }
 .snap-filter.active {
   opacity: 1;
   transform: scale(1);
+}
+
+/* Animated Snapchat ghosts around the title */
+.snap-header-wrap { position: relative; }
+
+.snap-ghost {
+  position: absolute;
+  color: #FFFC00;
+  filter: drop-shadow(0 0 10px rgba(255, 252, 0, 0.55));
+  pointer-events: none;
+  z-index: 2;
+  animation: ghostFloat 4s var(--ease) infinite;
+}
+.snap-ghost svg { display: block; width: 100%; height: 100%; }
+
+.snap-ghost-1 { width: 34px; height: 34px; top: -6px; left: 14%; animation-delay: 0s; }
+.snap-ghost-2 { width: 26px; height: 26px; top: 38px; right: 16%; animation-delay: 0.8s; }
+.snap-ghost-3 { width: 22px; height: 22px; top: -14px; right: 30%; animation-delay: 1.5s; }
+.snap-ghost-4 { width: 30px; height: 30px; top: 30px; left: 22%; animation-delay: 2.1s; }
+
+@keyframes ghostFloat {
+  0%, 100% { transform: translateY(0) rotate(-4deg); }
+  50% { transform: translateY(-12px) rotate(4deg); }
+}
+
+@media (max-width: 640px) {
+  .snap-ghost-1 { left: 4%; }
+  .snap-ghost-2 { right: 4%; }
+  .snap-ghost-3 { right: 16%; top: -10px; }
+  .snap-ghost-4 { left: 8%; top: 36px; }
 }
