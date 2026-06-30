@@ -22,10 +22,10 @@ export const portfolioCategories = [
     clickable: true,
     cols: 4,
     items: [
-      { title: "Ariyah", image: "https://images.unsplash.com/photo-1781324121777-4d776675bad8?w=600&q=80", pdf: "#" },
-      { title: "ISBM Auto", image: "https://images.unsplash.com/photo-1781312862738-0d67698ee949?w=600&q=80", pdf: "#" },
-      { title: "Valloop", image: "https://images.unsplash.com/photo-1781308685650-691f7ab9c53c?w=600&q=80", pdf: "#" },
-      { title: "Sustainable Construction Solutions", image: "https://images.unsplash.com/photo-1781312814986-1a907b513059?w=600&q=80", pdf: "#" }
+      { title: "Ariyah", image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/4sudp0l7_Capture%20d%27%C3%A9cran%202026-06-30%20154954.png", pdf: "#" },
+      { title: "ISBM Auto", image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/r08ztwsv_Capture%20d%27%C3%A9cran%202026-06-30%20154937.png", pdf: "#" },
+      { title: "Valloop", image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/n41e4xkz_Capture%20d%27%C3%A9cran%202026-06-30%20155018.png", pdf: "#" },
+      { title: "Sustainable Construction Solutions", image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/q26wqfdx_Capture%20d%27%C3%A9cran%202026-06-30%20155312.png", pdf: "#" }
     ]
   },
   {
