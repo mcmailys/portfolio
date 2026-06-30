@@ -1,0 +1,45 @@
+{
+  "summary": "Verified flyers wheel fix (1/1 -> 9/16 portrait + less zoomed) on desktop 1280x800 and mobile 390x844, plus desktop regression spot-check. All requested checks pass.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "verification_details": {
+    "aspect_ratio_9_16": {
+      "result": "PASS",
+      "evidence": "All 5 .flyer-card-inner img have getComputedStyle(img).aspectRatio === '9 / 16'. Center (active) card hwRatio = 1.7777 (= 16/9), confirming true 9:16 portrait with no square crop. Side cards naturally show slightly different bbox ratio (1.87 / 2.12) due to coverflow scale/perspective tween, but CSS aspect-ratio is consistent 9/16 on all."
+    },
+    "smaller_less_zoomed_desktop": {
+      "result": "PASS",
+      "evidence": "viewport width=1280, .flyer-wheel-slide width=332.8px => ~26.0% (matches flex:0 0 26%). 5 slides visible at once in the viewport; center card image width ~307px (~24% of viewport), clearly not filling the whole width."
+    },
+    "coverflow_loop_drag": {
+      "result": "PASS",
+      "evidence": "5 slides (flyer-slide-0..4) present. flyers-next: active 0->1. flyers-prev: 1->0. 5 prev clicks from idx 0 wraps full loop back to 0 (-1->4,-2->3,...,-5->0). Horizontal drag (right->left) on .flyer-wheel-viewport: active 0->2. All 5 images load from customer-assets.emergentagent.com (Velvet MTRS, Jums Meca, ARS59, Speed Cars/depannage, vente au kilo / Big Lot 62)."
+    },
+    "mobile_390x844": {
+      "result": "PASS",
+      "evidence": "5 slides. slideW=241.8px on 390 viewport = 62.0% (matches flex:0 0 62%). aspect-ratio 9/16 on all imgs; center img hwRatio = 1.778. flyers-next advances active 0->1."
+    },
+    "regression_desktop": {
+      "result": "PASS",
+      "evidence": "Hero section present (class hero-scroll-track, testid hero-section). services=6. supports slider uses slide-indicator-* (7 expected; testid namespace different from request - not a regression). portfolio=9, filter 'Design Graphique' -> 3. clients=12. testimonials=3. Section indices found: 01,02,03,04,05,06. nav-contact href = '#/about'. Note: 'support-indicator-*' and 'scroll-progress' testids don't exist by those exact names in code (used slide-indicator-* and class .scroll-progress); request description used class names rather than testids - not bugs."
+    }
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Optional: side cards have hwRatio drift from 16/9 only because of coverflow tween (scale + perspective). This is expected, not a bug. The CSS aspect-ratio 9/16 is correctly applied at the source.",
+    "Minor: request mentioned data-testid 'support-indicator-*' and 'scroll-progress'; code uses 'slide-indicator-*' and class '.scroll-progress'. Not a regression, just naming."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100%"},
+  "test_credentials": "N/A",
+  "seed_data_creation": "None",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Flyers wheel verified at iteration 9: aspect-ratio 9/16 confirmed on all 5 imgs, desktop flex-basis 26% (slide width 332.8/1280=26%), mobile 62% (241.8/390=62%), tablet 40% not directly tested but CSS @media confirms. Next/prev/loop/drag all functional. Images load from customer-assets.emergentagent.com. Hero video autoplay can't be validated headless (H.264 codec), ignored per request.",
+  "rca of the issue": "N/A - this iteration confirmed the fix; no new issues found."
+}

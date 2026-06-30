@@ -822,7 +822,7 @@ html { scroll-behavior: smooth; }
 
 .flyer-wheel-slide {
   position: relative;
-  flex: 0 0 38%;
+  flex: 0 0 26%;
   min-width: 0;
   padding: 0 0.75rem;
 }
@@ -843,7 +843,7 @@ html { scroll-behavior: smooth; }
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 1 / 1;
+  aspect-ratio: 9 / 16;
   object-fit: cover;
   user-select: none;
   -webkit-user-drag: none;
@@ -885,11 +885,11 @@ html { scroll-behavior: smooth; }
 .flyer-nav-next { right: 2%; }
 
 @media (max-width: 1024px) {
-  .flyer-wheel-slide { flex: 0 0 54%; }
+  .flyer-wheel-slide { flex: 0 0 40%; }
 }
 
 @media (max-width: 640px) {
-  .flyer-wheel-slide { flex: 0 0 74%; padding: 0 0.5rem; }
+  .flyer-wheel-slide { flex: 0 0 62%; padding: 0 0.5rem; }
   .flyer-nav { width: 42px; height: 42px; }
   .flyer-nav-prev { left: 1%; }
   .flyer-nav-next { right: 1%; }
