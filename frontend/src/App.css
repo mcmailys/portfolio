@@ -808,41 +808,45 @@ nav { background: transparent; }
 /* Client Logos */
 .client-logo {
   background: transparent;
-  border: 1px solid var(--border-subtle);
-  border-radius: 0.85rem;
-  padding: 1rem 1.25rem;
+  border: none;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.4s var(--ease);
+  transition: transform 0.4s var(--ease);
   width: 100%;
-  max-width: 320px;
 }
 
 .client-logo:hover {
-  border-color: rgba(240, 238, 165, 0.35);
-  transform: translateY(-4px);
+  transform: translateY(-3px);
 }
 
 .client-logo img {
   width: 100%;
-  max-width: 280px;
-  height: 64px;
+  max-width: 130px;
+  height: 44px;
   object-fit: contain;
-  opacity: 0.55;
+  opacity: 0.5;
   transition: opacity 0.4s var(--ease);
   display: block;
 }
 
 .client-logo:hover img { opacity: 1; }
 
+.clients-more {
+  text-align: center;
+  margin-top: 2.5rem;
+  font-size: 0.9rem;
+  color: var(--gray-text);
+  letter-spacing: 0.02em;
+}
+
 @media (max-width: 768px) {
-  .client-logo { padding: 0.75rem; max-width: 100%; }
-  .client-logo img { max-width: 160px; height: 48px; }
+  .client-logo img { max-width: 100px; height: 38px; }
 }
 
 @media (min-width: 769px) and (max-width: 1024px) {
-  .client-logo img { max-width: 200px; height: 56px; }
+  .client-logo img { max-width: 120px; height: 40px; }
 }
 
 /* Testimonial Cards */

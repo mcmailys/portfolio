@@ -518,7 +518,7 @@ const HomePage = () => {
             initial="hidden"
             whileInView="visible"
             viewport={viewport}
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 items-center max-w-6xl mx-auto justify-items-center mt-16"
+            className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-x-6 gap-y-8 items-center max-w-5xl mx-auto justify-items-center mt-16"
           >
             {clientLogos.map((client) => (
               <motion.div key={client.id} variants={fadeUp} className="client-logo" data-testid={`client-logo-${client.id}`}>
@@ -526,6 +526,7 @@ const HomePage = () => {
               </motion.div>
             ))}
           </motion.div>
+          <p className="clients-more" data-testid="clients-more">…et bien d'autres marques accompagnées.</p>
         </div>
       </section>
 
