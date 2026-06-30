@@ -46,9 +46,13 @@ export const portfolioCategories = [
     title: "Bâches",
     clickable: false,
     cols: 2,
+    fit: "contain",
+    ratio: "16 / 9",
     items: [
-      { image: "https://images.unsplash.com/photo-1781624415293-38653d7d988c?w=900&q=80" },
-      { image: "https://images.unsplash.com/photo-1513757378314-e46255f6ed16?w=900&q=80" }
+      { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/a68disz8_bache%20isbm%20mockup.png" },
+      { video: `${process.env.PUBLIC_URL}/bache-isbm.mp4` },
+      { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/6rlz0zj1_bache%20jums.jpg" },
+      { video: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/573xi50u_video%20bache%20jums.MP4" }
     ]
   },
   {
@@ -79,12 +83,17 @@ export const portfolioCategories = [
 
 const isVideo = (src = "") => /\.(mp4|mov|webm)$/i.test(src);
 
-const MediaThumb = ({ item }) => {
+const MediaThumb = ({ item, fit = "cover", ratio }) => {
   const src = item.image || item.video;
+  const style = {
+    objectFit: fit,
+    ...(ratio ? { aspectRatio: ratio } : {})
+  };
   if (isVideo(src)) {
     return (
       <video
         className="pf-media"
+        style={style}
         src={src}
         muted
         loop
@@ -94,7 +103,7 @@ const MediaThumb = ({ item }) => {
       />
     );
   }
-  return <img className="pf-media" src={src} alt={item.title || ""} loading="lazy" />;
+  return <img className="pf-media" style={style} src={src} alt={item.title || ""} loading="lazy" />;
 };
 
 export const Portfolio = () => {
@@ -131,7 +140,7 @@ export const Portfolio = () => {
                     className="pf-card-inner"
                     data-testid={`portfolio-${cat.id}-link-${i}`}
                   >
-                    <MediaThumb item={item} />
+                    <MediaThumb item={item} fit={cat.fit} ratio={cat.ratio} />
                     <div className="pf-card-overlay">
                       <span className="pf-card-title">{item.title}</span>
                       <ArrowUpRight size={18} className="pf-card-icon" />
@@ -139,7 +148,7 @@ export const Portfolio = () => {
                   </a>
                 ) : (
                   <div className="pf-card-inner">
-                    <MediaThumb item={item} />
+                    <MediaThumb item={item} fit={cat.fit} ratio={cat.ratio} />
                   </div>
                 )}
               </motion.div>
