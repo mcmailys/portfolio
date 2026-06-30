@@ -411,7 +411,6 @@ const HomePage = () => {
               style={snapBackgrounds[i] ? { backgroundImage: `url("${snapBackgrounds[i]}")` } : undefined}
             />
           ))}
-          <div className="snap-bg-overlay"></div>
         </div>
 
         <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -423,7 +422,7 @@ const HomePage = () => {
             <SectionHeader index="03" overline="Réseaux sociaux" title="Filtres Snapchat" align="center" subtitle="Des filtres personnalisés qui créent de l'engagement et propulsent la visibilité de votre marque auprès de votre communauté." />
           </div>
           <div className="mt-12 flex justify-center">
-            <SnapPhone phone={snapPhone} filters={snapFilters} activeIndex={snapIdx} />
+            <SnapPhone phone={snapPhone} filters={snapFilters} backgrounds={snapBackgrounds} activeIndex={snapIdx} />
           </div>
         </div>
       </section>
