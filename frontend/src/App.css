@@ -897,7 +897,30 @@ html { scroll-behavior: smooth; }
 }
 
 /* ===== Snapchat filters phone ===== */
-.snap-section { position: relative; }
+.snap-section { position: relative; overflow: hidden; }
+
+/* Full-section background that changes with the active filter */
+.snap-bg { position: absolute; inset: 0; z-index: 0; }
+.snap-bg-layer {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.1);
+  filter: blur(16px) brightness(0.5);
+  transition: opacity 1.2s var(--ease);
+}
+.snap-bg-layer.active { opacity: 1; }
+.snap-bg-fallback {
+  background: radial-gradient(circle at 50% 40%, rgba(240,238,165,0.06), transparent 70%), #0a0a0a;
+  filter: none;
+}
+.snap-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(5,5,5,0.7), rgba(5,5,5,0.55) 50%, rgba(5,5,5,0.8));
+}
 
 .snap-phone {
   position: relative;
@@ -936,18 +959,16 @@ html { scroll-behavior: smooth; }
 }
 .snap-slide.active { opacity: 1; }
 
-.snap-bg-img,
 .snap-filter-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  z-index: 1;
   user-select: none;
   -webkit-user-drag: none;
 }
-.snap-bg-img { z-index: 0; }
-.snap-filter-img { z-index: 1; }
 
 /* Animated Snapchat ghosts around the title */
 .snap-header-wrap { position: relative; }

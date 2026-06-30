@@ -82,6 +82,12 @@ const HomePage = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [videoDuration, setVideoDuration] = useState(0);
+  const [snapIdx, setSnapIdx] = useState(0);
+
+  useEffect(() => {
+    const t = setInterval(() => setSnapIdx((i) => (i + 1) % snapFilters.length), 3200);
+    return () => clearInterval(t);
+  }, []);
 
   const heroRef = useRef(null);
   const videoRef = useRef(null);
@@ -396,7 +402,19 @@ const HomePage = () => {
 
       {/* Filtres Snapchat — engagement */}
       <section id="snap" className="section-pad snap-section" data-testid="snap-section">
-        <div className="max-w-7xl mx-auto px-6">
+        <div className="snap-bg" aria-hidden="true">
+          {snapFilters.map((_, i) => (
+            <div
+              key={i}
+              className={`snap-bg-layer ${snapBackgrounds[i] ? "" : "snap-bg-fallback"} ${i === snapIdx ? "active" : ""}`}
+              data-testid={`snap-bg-${i}`}
+              style={snapBackgrounds[i] ? { backgroundImage: `url("${snapBackgrounds[i]}")` } : undefined}
+            />
+          ))}
+          <div className="snap-bg-overlay"></div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="snap-header-wrap">
             <span className="snap-ghost snap-ghost-1" data-testid="snap-ghost-1"><SnapGhost /></span>
             <span className="snap-ghost snap-ghost-2" data-testid="snap-ghost-2"><SnapGhost /></span>
@@ -404,15 +422,9 @@ const HomePage = () => {
             <span className="snap-ghost snap-ghost-4" data-testid="snap-ghost-4"><SnapGhost /></span>
             <SectionHeader index="03" overline="Réseaux sociaux" title="Filtres Snapchat" align="center" subtitle="Des filtres personnalisés qui créent de l'engagement et propulsent la visibilité de votre marque auprès de votre communauté." />
           </div>
-          <motion.div
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewport}
-            className="mt-12 flex justify-center"
-          >
-            <SnapPhone phone={snapPhone} filters={snapFilters} backgrounds={snapBackgrounds} />
-          </motion.div>
+          <div className="mt-12 flex justify-center">
+            <SnapPhone phone={snapPhone} filters={snapFilters} activeIndex={snapIdx} />
+          </div>
         </div>
       </section>
 
