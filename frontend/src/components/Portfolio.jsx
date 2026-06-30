@@ -1,6 +1,6 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1];
 const fadeUp = {
@@ -21,11 +21,28 @@ export const portfolioCategories = [
     title: "Chartes Graphiques",
     clickable: true,
     cols: 4,
+    ratio: "4 / 3",
     items: [
-      { title: "Ariyah", image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/4sudp0l7_Capture%20d%27%C3%A9cran%202026-06-30%20154954.png", pdf: "#" },
-      { title: "ISBM Auto", image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/r08ztwsv_Capture%20d%27%C3%A9cran%202026-06-30%20154937.png", pdf: "#" },
-      { title: "Valloop", image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/n41e4xkz_Capture%20d%27%C3%A9cran%202026-06-30%20155018.png", pdf: "#" },
-      { title: "Sustainable Construction Solutions", image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/q26wqfdx_Capture%20d%27%C3%A9cran%202026-06-30%20155312.png", pdf: "#" }
+      {
+        title: "Ariyah",
+        image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/4sudp0l7_Capture%20d%27%C3%A9cran%202026-06-30%20154954.png",
+        images: []
+      },
+      {
+        title: "ISBM Auto",
+        image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/r08ztwsv_Capture%20d%27%C3%A9cran%202026-06-30%20154937.png",
+        images: []
+      },
+      {
+        title: "Valloop",
+        image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/n41e4xkz_Capture%20d%27%C3%A9cran%202026-06-30%20155018.png",
+        images: []
+      },
+      {
+        title: "Sustainable Construction Solutions",
+        image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/q26wqfdx_Capture%20d%27%C3%A9cran%202026-06-30%20155312.png",
+        images: []
+      }
     ]
   },
   {
@@ -116,6 +133,119 @@ const MediaThumb = ({ item, fit = "cover", ratio }) => {
   return <img className="pf-media" style={style} src={src} alt={item.title || ""} loading="lazy" />;
 };
 
+const CharteViewer = ({ charte }) => {
+  const [idx, setIdx] = useState(0);
+  const imgs = charte.images || [];
+
+  useEffect(() => { setIdx(0); }, [charte.title]);
+  useEffect(() => {
+    if (imgs.length <= 1) return undefined;
+    const t = setInterval(() => setIdx((i) => (i + 1) % imgs.length), 3500);
+    return () => clearInterval(t);
+  }, [imgs.length, charte.title]);
+
+  if (imgs.length === 0) {
+    return (
+      <div className="charte-empty" data-testid="charte-empty">
+        Les visuels de la charte « {charte.title} » seront ajoutés prochainement.
+      </div>
+    );
+  }
+
+  const go = (n) => setIdx((i) => (i + n + imgs.length) % imgs.length);
+
+  return (
+    <div className="charte-viewer" data-testid="charte-viewer">
+      <div className="charte-stage">
+        <AnimatePresence mode="wait">
+          <motion.img
+            key={idx}
+            src={imgs[idx]}
+            alt={`${charte.title} — page ${idx + 1}`}
+            className="charte-stage-img"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.5, ease: EASE }}
+          />
+        </AnimatePresence>
+        {imgs.length > 1 && (
+          <>
+            <button className="charte-nav charte-prev" onClick={() => go(-1)} data-testid="charte-prev" aria-label="Précédent">
+              <ChevronLeft size={20} />
+            </button>
+            <button className="charte-nav charte-next" onClick={() => go(1)} data-testid="charte-next" aria-label="Suivant">
+              <ChevronRight size={20} />
+            </button>
+          </>
+        )}
+      </div>
+      {imgs.length > 1 && (
+        <div className="charte-dots">
+          {imgs.map((_, i) => (
+            <button
+              key={i}
+              className={`charte-dot ${i === idx ? "active" : ""}`}
+              onClick={() => setIdx(i)}
+              data-testid={`charte-dot-${i}`}
+              aria-label={`Page ${i + 1}`}
+            />
+          ))}
+        </div>
+      )}
+    </div>
+  );
+};
+
+const CharteGrid = ({ cat }) => {
+  const [active, setActive] = useState(null);
+  const activeItem = active !== null ? cat.items[active] : null;
+
+  return (
+    <>
+      <div className={`pf-grid pf-grid-${cat.cols}`}>
+        {cat.items.map((item, i) => (
+          <motion.div
+            key={i}
+            variants={fadeUp}
+            className={`pf-card pf-card-link ${active === i ? "pf-card-active" : ""}`}
+            data-testid={`portfolio-${cat.id}-item-${i}`}
+          >
+            <button
+              type="button"
+              className="pf-card-inner"
+              onClick={() => setActive(active === i ? null : i)}
+              data-testid={`portfolio-${cat.id}-btn-${i}`}
+            >
+              <MediaThumb item={item} ratio={cat.ratio} />
+              <div className="pf-caption">
+                <span className="pf-caption-title">{item.title}</span>
+                <span className="pf-caption-cta">{active === i ? "Fermer" : "Consulter"}</span>
+              </div>
+            </button>
+          </motion.div>
+        ))}
+      </div>
+
+      <AnimatePresence initial={false}>
+        {activeItem && (
+          <motion.div
+            key={active}
+            className="charte-panel"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.45, ease: EASE }}
+            data-testid="charte-panel"
+          >
+            <CharteViewer charte={activeItem} />
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+};
+
 export const Portfolio = () => {
   return (
     <div className="pf-categories">
@@ -146,37 +276,23 @@ export const Portfolio = () => {
                 </motion.div>
               ))}
             </div>
+          ) : cat.clickable ? (
+            <CharteGrid cat={cat} />
           ) : (
-          <div className={`pf-grid pf-grid-${cat.cols}`}>
-            {cat.items.map((item, i) => (
-              <motion.div
-                key={i}
-                variants={fadeUp}
-                className={`pf-card ${cat.clickable ? "pf-card-link" : ""}`}
-                data-testid={`portfolio-${cat.id}-item-${i}`}
-              >
-                {cat.clickable ? (
-                  <a
-                    href={item.pdf}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="pf-card-inner"
-                    data-testid={`portfolio-${cat.id}-link-${i}`}
-                  >
-                    <MediaThumb item={item} fit={cat.fit} ratio={cat.ratio} />
-                    <div className="pf-caption">
-                      <span className="pf-caption-title">{item.title}</span>
-                      <ArrowUpRight size={16} className="pf-caption-icon" />
-                    </div>
-                  </a>
-                ) : (
+            <div className={`pf-grid pf-grid-${cat.cols}`}>
+              {cat.items.map((item, i) => (
+                <motion.div
+                  key={i}
+                  variants={fadeUp}
+                  className="pf-card"
+                  data-testid={`portfolio-${cat.id}-item-${i}`}
+                >
                   <div className="pf-card-inner">
                     <MediaThumb item={item} fit={cat.fit} ratio={cat.ratio} />
                   </div>
-                )}
-              </motion.div>
-            ))}
-          </div>
+                </motion.div>
+              ))}
+            </div>
           )}
         </motion.div>
       ))}
