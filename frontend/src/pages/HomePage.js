@@ -20,8 +20,8 @@ const snapFilters = [
 const snapBackgrounds = [
   "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/a5jpic6b_jums%20fond.png",
   "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/ahyxx2er_bsk%20shop.png",
-  null,
-  null
+  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/2tm4ms6d_isbm%20fond.png",
+  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/t2w4vhre_doubz%20bg.png"
 ];
 
 const SnapGhost = () => (
