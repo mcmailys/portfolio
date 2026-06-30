@@ -7,6 +7,15 @@ import {
 } from "lucide-react";
 import { services, portfolioItems, clientLogos, testimonials } from "../mock";
 import { FlyersWheel } from "../components/FlyersWheel";
+import { SnapPhone } from "../components/SnapPhone";
+
+const snapPhone = "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/ytni8nmk_image.png";
+const snapFilters = [
+  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/hfk18eo2_Filtre%20JUMS%20MECA.png",
+  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/3lbmot48_Filtre%20BSK%20SHOP.png",
+  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/zkn7yvyn_filtre%20isbm.png",
+  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/6vyrszc2_DOUBZ%20DEPANNAGE%203.png"
+];
 
 const flyers = [
   { video: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/8cncu6jw_Velvet%20mtrs%20fond.mp4", title: "Velvet MTRS" },
@@ -372,10 +381,26 @@ const HomePage = () => {
         </div>
       </section>
 
+      {/* Filtres Snapchat — engagement */}
+      <section id="snap" className="section-pad snap-section" data-testid="snap-section">
+        <div className="max-w-7xl mx-auto px-6">
+          <SectionHeader index="03" overline="Réseaux sociaux" title="Filtres Snapchat" align="center" subtitle="Des filtres personnalisés qui créent de l'engagement et propulsent la visibilité de votre marque auprès de votre communauté." />
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={viewport}
+            className="mt-12 flex justify-center"
+          >
+            <SnapPhone phone={snapPhone} filters={snapFilters} />
+          </motion.div>
+        </div>
+      </section>
+
       {/* Supports Publicitaires Slider */}
       <section className="section-pad bg-darker" data-testid="supports-section">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeader index="03" overline="Print & Signalétique" title="Supports Publicitaires" align="center" />
+          <SectionHeader index="04" overline="Print & Signalétique" title="Supports Publicitaires" align="center" />
 
           <motion.div
             variants={fadeUp}
@@ -434,7 +459,7 @@ const HomePage = () => {
       {/* Portfolio Section */}
       <section id="portfolio" className="section-pad" data-testid="portfolio-section">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeader index="04" overline="Réalisations" title="Mon Travail" subtitle="Une sélection de projets qui illustrent mon savoir-faire." align="center" />
+          <SectionHeader index="05" overline="Réalisations" title="Mon Travail" subtitle="Une sélection de projets qui illustrent mon savoir-faire." align="center" />
 
           <motion.div
             variants={stagger}
@@ -488,7 +513,7 @@ const HomePage = () => {
       {/* Clients Section */}
       <section id="clients" className="section-pad bg-darker" data-testid="clients-section">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeader index="05" overline="Confiance" title="Ils Me Font Confiance" subtitle="Fière d'accompagner des marques ambitieuses." align="center" />
+          <SectionHeader index="06" overline="Confiance" title="Ils Me Font Confiance" subtitle="Fière d'accompagner des marques ambitieuses." align="center" />
 
           <motion.div
             variants={stagger}
@@ -509,7 +534,7 @@ const HomePage = () => {
       {/* Testimonials Section */}
       <section id="testimonials" className="section-pad" data-testid="testimonials-section">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeader index="06" overline="Témoignages" title="Avis Clients" subtitle="Ce que mes clients disent de notre collaboration." align="center" />
+          <SectionHeader index="07" overline="Témoignages" title="Avis Clients" subtitle="Ce que mes clients disent de notre collaboration." align="center" />
 
           <motion.div
             variants={stagger}
