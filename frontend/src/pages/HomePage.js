@@ -421,14 +421,14 @@ const HomePage = () => {
             <SectionHeader index="03" overline="Réseaux sociaux" title="Filtres Snapchat" align="center" subtitle="Des filtres personnalisés qui créent de l'engagement et propulsent la visibilité de votre marque auprès de votre communauté." />
           </div>
 
-          <div className="snap-bubble" data-testid="snap-interactive-bubble">
+          <div className="mt-12 flex justify-center">
+            <SnapPhone phone={snapPhone} filters={snapFilters} backgrounds={snapBackgrounds} activeIndex={snapIdx} />
+          </div>
+          <div className="snap-bubble snap-bubble-below" data-testid="snap-interactive-bubble">
             <span className="snap-bubble-badge">Filtres Interactifs</span>
             <p className="snap-bubble-text">
               Offrez à vos clients de <strong>petits jeux</strong> autour de votre entreprise — classement de vos plats pour les restos, quiz, défis… De quoi <strong>booster l'engagement</strong> et fédérer votre communauté. On crée vos <strong>filtres Snapchat customisés</strong>.
             </p>
-          </div>
-          <div className="mt-12 flex justify-center">
-            <SnapPhone phone={snapPhone} filters={snapFilters} backgrounds={snapBackgrounds} activeIndex={snapIdx} />
           </div>
         </div>
       </section>
