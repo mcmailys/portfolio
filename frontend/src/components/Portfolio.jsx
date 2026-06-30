@@ -54,7 +54,6 @@ export const portfolioCategories = [
     groups: [
       {
         name: "Street Food Valenciennes",
-        cols: 3,
         items: [
           "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/t7wf4656_Capture%20d%27%C3%A9cran%202026-06-30%20175249.png",
           "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/tjmql7rm_Capture%20d%27%C3%A9cran%202026-06-30%20175257.png",
@@ -62,11 +61,24 @@ export const portfolioCategories = [
         ]
       },
       {
-        name: "Léo Pizza",
-        cols: 2,
+        name: "Léo Pizza (Douchy-les-Mines)",
         items: [
           "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/knwjqjpd_Capture%20d%27%C3%A9cran%202026-06-30%20175129.png",
           "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/5bjlf71m_Capture%20d%27%C3%A9cran%202026-06-30%20175142.png"
+        ]
+      },
+      {
+        name: "Blabla Pizza (Denain)",
+        items: [
+          "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/f1hecl7a_blabla%201%20sign%C3%A9.png",
+          "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/d5tijbau_blabla%202%20sign%C3%A9.png"
+        ]
+      },
+      {
+        name: "La Tour de Pizz (Anzin)",
+        items: [
+          "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/adzybgoe_pizz1.png",
+          "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/wrfnsdbh_pizz2.png"
         ]
       }
     ]
@@ -297,7 +309,7 @@ export const Portfolio = () => {
               {cat.groups.map((group, gi) => (
                 <motion.div key={gi} variants={fadeUp} className="pf-group" data-testid={`portfolio-${cat.id}-group-${gi}`}>
                   <h4 className="pf-group-name">{group.name}</h4>
-                  <div className={`pf-grid pf-grid-${group.cols}`}>
+                  <div className="pf-group-row">
                     {group.items.map((src, ii) => (
                       <div key={ii} className="pf-group-card" data-testid={`portfolio-${cat.id}-group-${gi}-item-${ii}`}>
                         <img className="pf-group-img" src={src} alt={`${group.name} ${ii + 1}`} loading="lazy" />
