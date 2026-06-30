@@ -699,18 +699,17 @@ nav { background: transparent; }
   .pf-bento-cell { grid-area: auto !important; aspect-ratio: 9 / 16; }
 }
 
-/* Flyers Professionnels — auto-scrolling marquee */
-.proflyers-marquee {
+/* Flyers Professionnels — Embla auto-scroll */
+.proflyers-embla {
   width: 100%;
   overflow: hidden;
 }
-.proflyers-track {
+.proflyers-embla-container {
   display: flex;
   gap: 1.5rem;
-  width: max-content;
-  animation: proflyers-scroll 32s linear infinite;
+  align-items: stretch;
 }
-.proflyers-card {
+.proflyers-embla-slide {
   flex: 0 0 auto;
   height: clamp(280px, 32vw, 420px);
   border-radius: 1rem;
@@ -718,19 +717,17 @@ nav { background: transparent; }
   border: 1px solid var(--border-subtle);
   background: rgba(255, 255, 255, 0.02);
 }
-.proflyers-card img {
+.proflyers-embla-slide img {
   display: block;
   height: 100%;
   width: auto;
   object-fit: contain;
-}
-@keyframes proflyers-scroll {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
+  -webkit-user-drag: none;
+  user-select: none;
 }
 @media (max-width: 640px) {
-  .proflyers-card { height: 170px; }
-  .proflyers-track { gap: 0.75rem; animation-duration: 20s; }
+  .proflyers-embla-container { gap: 0.75rem; }
+  .proflyers-embla-slide { height: 220px; }
 }
 
 /* Bâches — rows: image + video same height, natural widths */

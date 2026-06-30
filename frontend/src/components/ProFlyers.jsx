@@ -1,4 +1,6 @@
 import React from "react";
+import useEmblaCarousel from "embla-carousel-react";
+import AutoScroll from "embla-carousel-auto-scroll";
 
 const proFlyers = [
   `${process.env.PUBLIC_URL}/media/pro1.webp`,
@@ -14,13 +16,17 @@ const proFlyers = [
 ];
 
 export const ProFlyers = () => {
-  const loop = [...proFlyers, ...proFlyers];
+  const [emblaRef] = useEmblaCarousel(
+    { loop: true, dragFree: true, align: "start", containScroll: false },
+    [AutoScroll({ speed: 1.1, startDelay: 0, stopOnInteraction: false, stopOnMouseEnter: false })]
+  );
+
   return (
-    <div className="proflyers-marquee" data-testid="proflyers-marquee">
-      <div className="proflyers-track">
-        {loop.map((src, i) => (
-          <div className="proflyers-card" key={i} data-testid={`proflyer-${i}`}>
-            <img src={src} alt={`Flyer professionnel ${(i % proFlyers.length) + 1}`} decoding="async" />
+    <div className="proflyers-embla" ref={emblaRef} data-testid="proflyers-marquee">
+      <div className="proflyers-embla-container">
+        {proFlyers.map((src, i) => (
+          <div className="proflyers-embla-slide" key={i} data-testid={`proflyer-${i}`}>
+            <img src={src} alt={`Flyer professionnel ${i + 1}`} decoding="async" draggable="false" />
           </div>
         ))}
       </div>
