@@ -45,14 +45,16 @@ export const portfolioCategories = [
     overline: "Grand format",
     title: "Bâches",
     clickable: false,
-    cols: 2,
-    fit: "contain",
-    ratio: "16 / 9",
-    items: [
-      { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/a68disz8_bache%20isbm%20mockup.png" },
-      { video: `${process.env.PUBLIC_URL}/bache-isbm.mp4` },
-      { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/6rlz0zj1_bache%20jums.jpg" },
-      { video: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/573xi50u_video%20bache%20jums.MP4" }
+    layout: "rows",
+    rows: [
+      [
+        { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/a68disz8_bache%20isbm%20mockup.png" },
+        { video: `${process.env.PUBLIC_URL}/bache-isbm.mp4` }
+      ],
+      [
+        { video: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/573xi50u_video%20bache%20jums.MP4" },
+        { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/v8rwmkq1_bache%20jums%20mockup.png" }
+      ]
     ]
   },
   {
@@ -82,6 +84,14 @@ export const portfolioCategories = [
 ];
 
 const isVideo = (src = "") => /\.(mp4|mov|webm)$/i.test(src);
+
+const RowMedia = ({ item }) => {
+  const src = item.image || item.video;
+  if (isVideo(src)) {
+    return <video className="pf-row-media" src={src} muted loop autoPlay playsInline preload="metadata" />;
+  }
+  return <img className="pf-row-media" src={src} alt={item.title || ""} loading="lazy" />;
+};
 
 const MediaThumb = ({ item, fit = "cover", ratio }) => {
   const src = item.image || item.video;
@@ -124,6 +134,19 @@ export const Portfolio = () => {
             <h3 className="pf-category-title">{cat.title}</h3>
           </motion.div>
 
+          {cat.layout === "rows" ? (
+            <div className="pf-rows">
+              {cat.rows.map((row, ri) => (
+                <motion.div key={ri} variants={fadeUp} className="pf-baches-row" data-testid={`portfolio-${cat.id}-row-${ri}`}>
+                  {row.map((item, ci) => (
+                    <div key={ci} className="pf-row-item" data-testid={`portfolio-${cat.id}-item-${ri}-${ci}`}>
+                      <RowMedia item={item} />
+                    </div>
+                  ))}
+                </motion.div>
+              ))}
+            </div>
+          ) : (
           <div className={`pf-grid pf-grid-${cat.cols}`}>
             {cat.items.map((item, i) => (
               <motion.div
@@ -141,9 +164,9 @@ export const Portfolio = () => {
                     data-testid={`portfolio-${cat.id}-link-${i}`}
                   >
                     <MediaThumb item={item} fit={cat.fit} ratio={cat.ratio} />
-                    <div className="pf-card-overlay">
-                      <span className="pf-card-title">{item.title}</span>
-                      <ArrowUpRight size={18} className="pf-card-icon" />
+                    <div className="pf-caption">
+                      <span className="pf-caption-title">{item.title}</span>
+                      <ArrowUpRight size={16} className="pf-caption-icon" />
                     </div>
                   </a>
                 ) : (
@@ -154,6 +177,7 @@ export const Portfolio = () => {
               </motion.div>
             ))}
           </div>
+          )}
         </motion.div>
       ))}
     </div>

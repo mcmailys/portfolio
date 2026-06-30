@@ -436,6 +436,7 @@ nav { background: transparent; }
 .pf-grid {
   display: grid;
   gap: 1.25rem;
+  align-items: start;
 }
 .pf-grid-2 { grid-template-columns: repeat(2, 1fr); }
 .pf-grid-3 { grid-template-columns: repeat(3, 1fr); }
@@ -459,7 +460,7 @@ nav { background: transparent; }
 .pf-media {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   transition: transform 0.6s var(--ease);
@@ -472,28 +473,63 @@ nav { background: transparent; }
 }
 .pf-card-link:hover .pf-media { transform: scale(1.05); }
 
-.pf-card-overlay {
-  position: absolute;
-  inset: 0;
+.pf-caption {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
-  padding: 1.1rem 1.2rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.1) 55%, transparent 100%);
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
+  gap: 0.6rem;
+  padding: 0.9rem 1rem;
 }
-.pf-card-link:hover .pf-card-overlay { opacity: 1; }
-
-.pf-card-title {
+.pf-caption-title {
   font-family: 'Syne', sans-serif;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  color: #fff;
+  color: #fafafa;
   line-height: 1.3;
 }
-.pf-card-icon { color: var(--neon-glow); flex-shrink: 0; }
+.pf-caption-icon {
+  color: var(--neon-glow);
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease);
+}
+.pf-card-link:hover .pf-caption-icon { transform: translate(2px, -2px); }
+
+/* Bâches — rows: image + video same height, natural widths */
+.pf-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+.pf-baches-row {
+  display: flex;
+  gap: 1.5rem;
+  justify-content: center;
+  align-items: stretch;
+  height: clamp(280px, 38vw, 520px);
+}
+.pf-row-item {
+  height: 100%;
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+}
+.pf-row-media {
+  display: block;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+}
+
+@media (max-width: 640px) {
+  .pf-baches-row {
+    flex-direction: column;
+    height: auto;
+    align-items: center;
+  }
+  .pf-row-item { height: auto; width: 100%; max-width: 420px; }
+  .pf-row-media { width: 100%; height: auto; }
+}
 
 @media (max-width: 1024px) {
   .pf-grid-4 { grid-template-columns: repeat(2, 1fr); }
