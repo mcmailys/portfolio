@@ -10,7 +10,7 @@ import { FlyersWheel } from "../components/FlyersWheel";
 
 const flyers = [
   { video: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/8cncu6jw_Velvet%20mtrs%20fond.mp4", title: "Velvet MTRS" },
-  { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/nosyqra1_jums%20meca%20fd.png", title: "Jums'Meca" },
+  { video: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/fpqhpdx7_Velvet%20mtrs%20fond_1.mp4", title: "Jums'Meca" },
   { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/wo488xzs_ARS59-2.png", title: "ARS59" },
   { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/aeuhml79_speed%20depannage4.png", title: "Speed Cars" },
   { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/4i86sict_vente%20au%20kilo%202.png", title: "Big Lot 62" }
