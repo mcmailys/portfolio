@@ -26,6 +26,7 @@ export const portfolioCategories = [
       {
         title: "Ariyah",
         image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/4sudp0l7_Capture%20d%27%C3%A9cran%202026-06-30%20154954.png",
+        pdf: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/sfr7qh4k_Charte%20graphique-avec%20compression.pdf",
         images: []
       },
       {
