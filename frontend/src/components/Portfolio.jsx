@@ -50,11 +50,25 @@ export const portfolioCategories = [
     overline: "Cartes & menus",
     title: "Restaurant",
     clickable: false,
-    cols: 3,
-    items: [
-      { image: "https://images.unsplash.com/photo-1710732652617-264d6f860546?w=800&q=80" },
-      { image: "https://images.unsplash.com/photo-1731412235213-678ada5cd36b?w=800&q=80" },
-      { image: "https://images.unsplash.com/photo-1557499305-bd68d0ad468d?w=800&q=80" }
+    layout: "groups",
+    groups: [
+      {
+        name: "Street Food Valenciennes",
+        cols: 3,
+        items: [
+          "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/t7wf4656_Capture%20d%27%C3%A9cran%202026-06-30%20175249.png",
+          "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/tjmql7rm_Capture%20d%27%C3%A9cran%202026-06-30%20175257.png",
+          "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/c75xx44e_Capture%20d%27%C3%A9cran%202026-06-30%20175307.png"
+        ]
+      },
+      {
+        name: "Léo Pizza",
+        cols: 2,
+        items: [
+          "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/knwjqjpd_Capture%20d%27%C3%A9cran%202026-06-30%20175129.png",
+          "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/5bjlf71m_Capture%20d%27%C3%A9cran%202026-06-30%20175142.png"
+        ]
+      }
     ]
   },
   {
@@ -275,6 +289,21 @@ export const Portfolio = () => {
                       <RowMedia item={item} />
                     </div>
                   ))}
+                </motion.div>
+              ))}
+            </div>
+          ) : cat.layout === "groups" ? (
+            <div className="pf-groups">
+              {cat.groups.map((group, gi) => (
+                <motion.div key={gi} variants={fadeUp} className="pf-group" data-testid={`portfolio-${cat.id}-group-${gi}`}>
+                  <h4 className="pf-group-name">{group.name}</h4>
+                  <div className={`pf-grid pf-grid-${group.cols}`}>
+                    {group.items.map((src, ii) => (
+                      <div key={ii} className="pf-group-card" data-testid={`portfolio-${cat.id}-group-${gi}-item-${ii}`}>
+                        <img className="pf-group-img" src={src} alt={`${group.name} ${ii + 1}`} loading="lazy" />
+                      </div>
+                    ))}
+                  </div>
                 </motion.div>
               ))}
             </div>

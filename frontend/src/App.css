@@ -587,6 +587,32 @@ nav { background: transparent; }
   border-radius: 1rem;
 }
 
+/* Restaurant — grouped layout (image sizes respected) */
+.pf-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+.pf-group-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--neon-glow);
+  margin-bottom: 1.1rem;
+  letter-spacing: -0.01em;
+}
+.pf-group-card {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+}
+.pf-group-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* Flyers Professionnels — auto-scrolling marquee */
 .proflyers-marquee {
   width: 100%;
