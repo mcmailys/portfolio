@@ -81,9 +81,11 @@ export const portfolioCategories = [
     clickable: false,
     cols: 3,
     items: [
-      { image: "https://images.unsplash.com/photo-1617355405361-29f0f0a3d737?w=600&q=80" },
-      { image: "https://images.unsplash.com/photo-1628406690081-9755572fcd77?w=600&q=80" },
-      { image: "https://images.unsplash.com/photo-1645703266067-6770e98b5c58?w=600&q=80" }
+      { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/xf01dza7_Capture%20d%27%C3%A9cran%202026-06-30%20174555.png" },
+      { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/epsuy5vq_Capture%20d%27%C3%A9cran%202026-06-30%20174604.png" },
+      { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/5lz5afdi_Capture%20d%27%C3%A9cran%202026-06-30%20174615.png" },
+      { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/j9dkvvdh_Capture%20d%27%C3%A9cran%202026-06-30%20174624.png" },
+      { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/6etajgjm_Capture%20d%27%C3%A9cran%202026-06-30%20174643.png" }
     ]
   },
   {

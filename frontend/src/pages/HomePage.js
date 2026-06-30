@@ -3,9 +3,9 @@ import { Link } from "react-router-dom";
 import { motion, useScroll, useTransform, useMotionValueEvent, useSpring } from "framer-motion";
 import {
   Palette, Share2, Printer, TrendingUp, Instagram, Target,
-  Menu, X, Star, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Ghost
+  Menu, X, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Ghost
 } from "lucide-react";
-import { services, clientLogos, testimonials } from "../mock";
+import { services } from "../mock";
 import { FlyersWheel } from "../components/FlyersWheel";
 import { SnapPhone } from "../components/SnapPhone";
 import { Portfolio } from "../components/Portfolio";
@@ -303,8 +303,6 @@ const HomePage = () => {
             <div className="hidden md:flex items-center gap-10">
               <button onClick={() => scrollToSection("services")} className="nav-link" data-testid="nav-services">Services</button>
               <button onClick={() => scrollToSection("portfolio")} className="nav-link" data-testid="nav-portfolio">Portfolio</button>
-              <button onClick={() => scrollToSection("clients")} className="nav-link" data-testid="nav-clients">Clients</button>
-              <button onClick={() => scrollToSection("testimonials")} className="nav-link" data-testid="nav-testimonials">Témoignages</button>
               <button onClick={() => scrollToSection("contact")} className="btn-neon" data-testid="nav-contact">Me Contacter</button>
             </div>
 
@@ -325,8 +323,6 @@ const HomePage = () => {
             >
               <button onClick={() => scrollToSection("services")} className="nav-link" data-testid="mobile-nav-services">Services</button>
               <button onClick={() => scrollToSection("portfolio")} className="nav-link" data-testid="mobile-nav-portfolio">Portfolio</button>
-              <button onClick={() => scrollToSection("clients")} className="nav-link" data-testid="mobile-nav-clients">Clients</button>
-              <button onClick={() => scrollToSection("testimonials")} className="nav-link" data-testid="mobile-nav-testimonials">Témoignages</button>
               <button onClick={() => scrollToSection("contact")} className="btn-neon inline-block text-center" data-testid="mobile-nav-contact">Me Contacter</button>
             </motion.div>
           )}
@@ -496,57 +492,6 @@ const HomePage = () => {
           <div className="mt-16">
             <Portfolio />
           </div>
-        </div>
-      </section>
-
-      {/* Clients Section */}
-      <section id="clients" className="section-pad bg-darker" data-testid="clients-section">
-        <div className="max-w-7xl mx-auto px-6">
-          <SectionHeader index="06" overline="Confiance" title="Ils Me Font Confiance" subtitle="Fière d'accompagner des marques ambitieuses." align="center" />
-
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewport}
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 items-center max-w-6xl mx-auto justify-items-center mt-16"
-          >
-            {clientLogos.map((client) => (
-              <motion.div key={client.id} variants={fadeUp} className="client-logo" data-testid={`client-logo-${client.id}`}>
-                <img src={client.logo} alt={client.name} />
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section id="testimonials" className="section-pad" data-testid="testimonials-section">
-        <div className="max-w-7xl mx-auto px-6">
-          <SectionHeader index="07" overline="Témoignages" title="Avis Clients" subtitle="Ce que mes clients disent de notre collaboration." align="center" />
-
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewport}
-            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16"
-          >
-            {testimonials.map((testimonial) => (
-              <motion.div key={testimonial.id} variants={fadeUp} className="testimonial-card" data-testid={`testimonial-${testimonial.id}`}>
-                <div className="flex gap-1 mb-5">
-                  {[...Array(testimonial.rating)].map((_, i) => (
-                    <Star key={i} size={16} fill="#f0eea5" stroke="#f0eea5" />
-                  ))}
-                </div>
-                <p className="text-zinc-300 mb-6 leading-relaxed">"{testimonial.content}"</p>
-                <div>
-                  <p className="font-medium text-white">{testimonial.name}</p>
-                  <p className="text-sm text-zinc-500">{testimonial.role} · {testimonial.company}</p>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
         </div>
       </section>
 
