@@ -1,16 +1,16 @@
 import React from "react";
 
 const proFlyers = [
-  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/29k6j9n2_Capture%20d%27%C3%A9cran%202026-06-30%20170400.png",
-  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/2k8tnc8r_Capture%20d%27%C3%A9cran%202026-06-30%20170413.png",
-  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/24921wt0_Capture%20d%27%C3%A9cran%202026-06-30%20170426.png",
-  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/k1n26677_Capture%20d%27%C3%A9cran%202026-06-30%20170441.png",
-  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/a15csdyf_Capture%20d%27%C3%A9cran%202026-06-30%20170238.png",
-  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/tbrmsjkz_Capture%20d%27%C3%A9cran%202026-06-30%20171903.png",
-  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/wwm03cgl_Capture%20d%27%C3%A9cran%202026-06-30%20171953.png",
-  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/4jpn2mwl_Capture%20d%27%C3%A9cran%202026-06-30%20172118.png",
-  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/l18ztiqd_Capture%20d%27%C3%A9cran%202026-06-30%20172200.png",
-  "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/sohnfpti_Capture%20d%27%C3%A9cran%202026-06-30%20172330.png"
+  `${process.env.PUBLIC_URL}/media/pro1.webp`,
+  `${process.env.PUBLIC_URL}/media/pro2.webp`,
+  `${process.env.PUBLIC_URL}/media/pro3.webp`,
+  `${process.env.PUBLIC_URL}/media/pro4.webp`,
+  `${process.env.PUBLIC_URL}/media/pro5.webp`,
+  `${process.env.PUBLIC_URL}/media/pro6.webp`,
+  `${process.env.PUBLIC_URL}/media/pro7.webp`,
+  `${process.env.PUBLIC_URL}/media/pro8.webp`,
+  `${process.env.PUBLIC_URL}/media/pro9.webp`,
+  `${process.env.PUBLIC_URL}/media/pro10.webp`
 ];
 
 export const ProFlyers = () => {

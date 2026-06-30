@@ -96,10 +96,10 @@ export const portfolioCategories = [
     rows: [
       [
         { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/a68disz8_bache%20isbm%20mockup.png" },
-        { video: `${process.env.PUBLIC_URL}/bache-isbm.mp4` }
+        { video: `${process.env.PUBLIC_URL}/media/bache-isbm.mp4` }
       ],
       [
-        { video: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/573xi50u_video%20bache%20jums.MP4" },
+        { video: `${process.env.PUBLIC_URL}/media/bache-jums.mp4` },
         { image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/v8rwmkq1_bache%20jums%20mockup.png" }
       ]
     ]
