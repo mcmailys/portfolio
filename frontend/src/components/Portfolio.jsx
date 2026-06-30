@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1];
 const fadeUp = {
@@ -36,6 +36,7 @@ export const portfolioCategories = [
       {
         title: "Valloop",
         image: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/n41e4xkz_Capture%20d%27%C3%A9cran%202026-06-30%20155018.png",
+        pdf: "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/fmns4peh_CHARTE%20DEF%20%281%29-avec%20compression.pdf",
         images: []
       },
       {
@@ -171,6 +172,19 @@ const CharteViewer = ({ charte }) => {
     const t = setInterval(() => setIdx((i) => (i + 1) % imgs.length), 3500);
     return () => clearInterval(t);
   }, [imgs.length, charte.title]);
+
+  if (charte.pdf) {
+    return (
+      <div className="charte-viewer" data-testid="charte-viewer">
+        <div className="charte-pdf-wrap">
+          <iframe className="charte-pdf" src={`${charte.pdf}#view=FitH`} title={`Charte ${charte.title}`} data-testid="charte-pdf-frame" />
+        </div>
+        <a className="charte-open" href={charte.pdf} target="_blank" rel="noopener noreferrer" data-testid="charte-open-fullscreen">
+          <ExternalLink size={16} /> Ouvrir en plein écran
+        </a>
+      </div>
+    );
+  }
 
   if (imgs.length === 0) {
     return (

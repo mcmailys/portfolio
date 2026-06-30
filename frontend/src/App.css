@@ -586,6 +586,31 @@ nav { background: transparent; }
   border: 1px dashed var(--border-subtle);
   border-radius: 1rem;
 }
+.charte-pdf-wrap {
+  width: 100%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.35);
+}
+.charte-pdf {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  border: none;
+}
+.charte-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--neon-glow);
+  transition: opacity 0.3s var(--ease);
+}
+.charte-open:hover { opacity: 0.75; }
 
 /* Restaurant — grouped layout (image sizes respected) */
 .pf-groups {
