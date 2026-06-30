@@ -123,11 +123,13 @@ export const portfolioCategories = [
     overline: "Print",
     title: "Papeterie",
     clickable: false,
-    cols: 3,
+    layout: "bento",
     items: [
-      { image: "https://images.unsplash.com/photo-1655892802496-9b1d61b8910f?w=700&q=80" },
-      { image: "https://images.unsplash.com/photo-1778567148288-233997494476?w=700&q=80" },
-      { image: "https://images.unsplash.com/photo-1763705857736-2b4f16a33758?w=700&q=80" }
+      { video: `${process.env.PUBLIC_URL}/media/pap1.mp4` },
+      { video: `${process.env.PUBLIC_URL}/media/pap2.mp4` },
+      { video: `${process.env.PUBLIC_URL}/media/pap3.mp4` },
+      { video: `${process.env.PUBLIC_URL}/media/pap4.mp4` },
+      { video: `${process.env.PUBLIC_URL}/media/pap5.mp4` }
     ]
   }
 ];
@@ -136,12 +138,9 @@ const isVideo = (src = "") => /\.(mp4|mov|webm)$/i.test(src);
 
 const forceAutoplay = (el) => { if (el) { el.muted = true; const p = el.play(); if (p) p.catch(() => {}); } };
 
-const RowMedia = ({ item }) => {
-  const src = item.image || item.video;
+const AutoplayVideo = ({ src, className }) => {
   const ref = useRef(null);
-  const video = isVideo(src);
   useEffect(() => {
-    if (!video) return undefined;
     const v = ref.current;
     if (!v) return undefined;
     v.muted = true;
@@ -161,10 +160,28 @@ const RowMedia = ({ item }) => {
       v.removeEventListener("loadeddata", tryPlay);
       v.removeEventListener("canplay", tryPlay);
     };
-  }, [video, src]);
+  }, [src]);
+  return (
+    <video
+      ref={ref}
+      className={className}
+      src={src}
+      muted
+      loop
+      autoPlay
+      playsInline
+      webkit-playsinline="true"
+      preload="auto"
+      controls={false}
+      disablePictureInPicture
+    />
+  );
+};
 
-  if (video) {
-    return <video className="pf-row-media" ref={ref} src={src} muted loop autoPlay playsInline webkit-playsinline="true" preload="auto" controls={false} disablePictureInPicture />;
+const RowMedia = ({ item }) => {
+  const src = item.image || item.video;
+  if (isVideo(src)) {
+    return <AutoplayVideo src={src} className="pf-row-media" />;
   }
   return <img className="pf-row-media" src={src} alt={item.title || ""} loading="lazy" />;
 };
@@ -378,6 +395,19 @@ export const Portfolio = () => {
                       </div>
                     ))}
                   </div>
+                </motion.div>
+              ))}
+            </div>
+          ) : cat.layout === "bento" ? (
+            <div className="pf-bento">
+              {cat.items.map((item, i) => (
+                <motion.div
+                  key={i}
+                  variants={fadeUp}
+                  className={`pf-bento-cell pf-bento-${i}`}
+                  data-testid={`portfolio-${cat.id}-item-${i}`}
+                >
+                  <AutoplayVideo src={item.video} className="pf-bento-media" />
                 </motion.div>
               ))}
             </div>

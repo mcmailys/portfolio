@@ -649,6 +649,44 @@ nav { background: transparent; }
   .pf-group-img { width: 100%; height: auto; }
 }
 
+/* Papeterie — bento grid (vertical autoplay videos) */
+.pf-bento {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, clamp(190px, 21vw, 290px));
+  grid-template-areas:
+    "v1 v2 v3 v5"
+    "v1 v2 v4 v5";
+  gap: 1.25rem;
+}
+.pf-bento-cell {
+  border-radius: 1rem;
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.02);
+  transform: translateZ(0);
+}
+.pf-bento-0 { grid-area: v1; }
+.pf-bento-1 { grid-area: v2; }
+.pf-bento-2 { grid-area: v3; }
+.pf-bento-3 { grid-area: v4; }
+.pf-bento-4 { grid-area: v5; }
+.pf-bento-media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 640px) {
+  .pf-bento {
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: none;
+    grid-auto-rows: auto;
+  }
+  .pf-bento-cell { grid-area: auto !important; aspect-ratio: 9 / 16; }
+}
+
 /* Flyers Professionnels — auto-scrolling marquee */
 .proflyers-marquee {
   width: 100%;

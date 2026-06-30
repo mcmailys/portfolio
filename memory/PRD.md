@@ -1,45 +1,36 @@
-# McMailys — Portfolio Graphic Design (FR)
+# McMailys — Portfolio Graphic Design (PRD)
 
 ## Problème / Objectif
-Site portfolio vitrine pour une activité de design graphique & marketing digital.
-Thème sombre + néon jaune clair (#f0eea5). Langue : FRANÇAIS uniquement.
-Frontend-only (React + Tailwind + CSS custom + framer-motion). Données dans `mock.js`.
-**Communiquer avec l'utilisateur en FRANÇAIS.**
+Site portfolio sombre, minimaliste, néon jaune clair, animations au scroll, pour une graphiste.
+Langue : **FRANÇAIS uniquement**.
 
-## Stack & Architecture
-- React (HashRouter), TailwindCSS, App.css (styles custom), framer-motion.
-- Pages : `src/pages/HomePage.js`, `src/pages/AboutPage.js` (formulaire contact mocké).
-- Données : `src/mock.js` (services x6, portfolioItems x9, clientLogos x12, testimonials x3).
-- Slides "Supports Publicitaires" (x7) définis inline dans HomePage.js.
-- Police : Syne (titres) + Manrope (corps). PUBLIC_URL = /Portfolio (GitHub Pages homepage).
-- Pas de backend ni DB pour l'instant.
+## Stack
+- Frontend only : React + Tailwind + CSS custom (App.css), framer-motion, embla-carousel.
+- Pas de backend (contact = redirection réseaux sociaux). Médias hébergés en local dans `/app/frontend/public/media` (optimisés via ffmpeg/cwebp).
+- `homepage` = github.io/Portfolio → `process.env.PUBLIC_URL` = `/Portfolio` pour les fichiers de `public/`.
 
-## Implémenté (à jour 29/06/2026)
-- **Refonte "épuré"** : typo premium (Syne/Manrope), néon restreint (bordures fines, glow subtil),
-  espacements généreux (section-pad), grain léger, boutons pill, overlines de section numérotées.
-- **Animations au scroll** (framer-motion) : reveals fadeUp/stagger `whileInView` sur toutes les sections.
-- **Vidéo Hero pilotée par le scroll (scroll-scrubbing)** : hero = piste de scroll 230vh avec conteneur
-  sticky ; `useScroll`+`useMotionValueEvent` règlent `video.currentTime = progress * duration`.
-  Plus d'autoplay. Parallax scale sur la vidéo. Texte qui se fond au scroll. (logique correcte ;
-  non vérifiable en headless faute de codec H.264, OK en vrai navigateur).
-- **Barre de progression néon** fixe en haut (scaleX selon le scroll).
-- **Fix navigation** : remplacé les ancres `href="#..."` (qui blanchissaient la page sous HashRouter)
-  par des boutons `onClick` + `scrollIntoView` (desktop + menu mobile + bouton hero).
-- Slider 7 slides (incl. "Spécial Restauration", "Textile & Goodies"), filtres portfolio, logos clients,
-  témoignages, bannière flyers (CTA responsive), formulaire contact mocké + toast.
-- data-testid ajoutés (nav, sections, items, slider, filtres, formulaire contact).
+## Sections (HomePage.js)
+1. Hero — vidéo scrub au scroll (`public/hero.mp4`, optimisée 588 Ko).
+2. Ce Que Je Fais — timeline scroll-reveal.
+3. Flyers — coverflow embla (`FlyersWheel.jsx`) + sous-section **Flyers Professionnels** marquee auto-scroll (`ProFlyers.jsx`).
+4. Filtres Snapchat — `SnapPhone.jsx` (anti-flicker iOS appliqué : translateZ/backface/isolation).
+5. **Mon Travail** (`Portfolio.jsx`) — COMPLET :
+   - Chartes Graphiques : 4 vignettes horizontales cliquables → ouvrent le **PDF en plein écran (nouvel onglet)**. Ariyah/ISBM Auto/Valloop/Sustainable branchés.
+   - Restaurant : layout "groups" (hauteur uniforme) — Street Food Valenciennes, Léo Pizza (Douchy), Blabla Pizza (Denain), La Tour de Pizz (Anzin).
+   - Bâches : layout "rows" — image + vidéo même hauteur (ISBM, JUMS).
+   - Kakemono : grille 3 col (5 visuels).
+   - Papeterie : layout "bento" — 5 vidéos verticales autoplay/loop/mute.
+6. CTA / footer — liens Instagram @mailys_ia + Snapchat mcmailys.
+- Sections Clients + Témoignages : SUPPRIMÉES.
 
-## Testing
-- testing_agent iteration_1 : 70% (frontend). Toutes sections rendues, scrollHeight 9331px,
-  reveals OK, progress bar OK, slider/filtres/contact OK. Bug critique nav (ancres) CORRIGÉ ensuite.
-- Vidéo scrub : à valider visuellement en navigateur réel.
+## Médias / Perf
+- Toutes les vidéos de contenu : autoplay + loop + muted + playsInline, avec relance robuste (IntersectionObserver + muted DOM forcé) → `AutoplayVideo` (Portfolio) et `AutoVideo` (FlyersWheel).
+- Médias lourds transcodés/compressés et servis en local (webp + mp4 720/540p, faststart).
 
-## Backlog / Prochaines étapes
-- P1 : Faire valider visuellement à l'utilisateur le scrub vidéo + le rendu épuré sur preview réveillé.
-- P2 : Backend FastAPI + MongoDB pour rendre le formulaire de contact fonctionnel (sauvegarde + email Resend/SendGrid).
-- P2 : Refacto HomePage.js (déplacer pubSlides dans mock.js, découper en composants Hero/Services/Portfolio…).
-- P3 : Harmoniser AboutPage avec le nouveau style épuré.
+## Reste à faire / Backlog
+- P2 : refactor HomePage.js (extraire Hero/Timeline en composants).
+- Vérif device réel : autoplay iOS (hors mode éco), scintillement filtres, temps de chargement.
+- Éventuel : déploiement (GitHub Pages) + remplacement éventuel de visuels.
 
 ## Notes
-- URL preview live : REACT_APP_BACKEND_URL = https://graphic-showcase-lab.preview.emergentagent.com
-  (l'ancienne URL design-hub-64 sert un snapshot dormant — l'ignorer).
+- Vidéos noires dans les captures = navigateur headless sans codec H.264 (normal).
