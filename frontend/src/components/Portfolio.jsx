@@ -134,10 +134,12 @@ export const portfolioCategories = [
 
 const isVideo = (src = "") => /\.(mp4|mov|webm)$/i.test(src);
 
+const forceAutoplay = (el) => { if (el) { el.muted = true; const p = el.play(); if (p) p.catch(() => {}); } };
+
 const RowMedia = ({ item }) => {
   const src = item.image || item.video;
   if (isVideo(src)) {
-    return <video className="pf-row-media" src={src} muted loop autoPlay playsInline preload="metadata" />;
+    return <video className="pf-row-media" src={src} muted loop autoPlay playsInline webkit-playsinline="true" preload="auto" ref={forceAutoplay} />;
   }
   return <img className="pf-row-media" src={src} alt={item.title || ""} loading="lazy" />;
 };
@@ -158,7 +160,9 @@ const MediaThumb = ({ item, fit = "cover", ratio }) => {
         loop
         autoPlay
         playsInline
-        preload="metadata"
+        webkit-playsinline="true"
+        preload="auto"
+        ref={forceAutoplay}
       />
     );
   }

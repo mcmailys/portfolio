@@ -93,6 +93,7 @@ export const FlyersWheel = ({ flyers }) => {
                     playsInline
                     preload="auto"
                     webkit-playsinline="true"
+                    ref={(el) => { if (el) { el.muted = true; const p = el.play(); if (p) p.catch(() => {}); } }}
                   />
                 ) : (
                   <img src={flyer.image} alt={flyer.title || `Flyer ${i + 1}`} draggable="false" />
