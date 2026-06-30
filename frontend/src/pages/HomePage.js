@@ -5,9 +5,10 @@ import {
   Palette, Share2, Printer, TrendingUp, Instagram, Target,
   Menu, X, Star, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Ghost
 } from "lucide-react";
-import { services, portfolioItems, clientLogos, testimonials } from "../mock";
+import { services, clientLogos, testimonials } from "../mock";
 import { FlyersWheel } from "../components/FlyersWheel";
 import { SnapPhone } from "../components/SnapPhone";
+import { Portfolio } from "../components/Portfolio";
 
 const snapPhone = "https://customer-assets.emergentagent.com/job_be141241-cb9b-4cdd-bee9-daa9b756ae59/artifacts/ytni8nmk_image.png";
 const snapFilters = [
@@ -78,7 +79,6 @@ const SectionHeader = ({ index, overline, title, subtitle, align = "left" }) => 
 
 const HomePage = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState("Tous");
   const [currentSlide, setCurrentSlide] = useState(0);
   const [scrolled, setScrolled] = useState(false);
   const [videoDuration, setVideoDuration] = useState(0);
@@ -227,11 +227,6 @@ const HomePage = () => {
     window.addEventListener("touchstart", onFirstTouch, { once: true, passive: true });
     return () => window.removeEventListener("touchstart", onFirstTouch);
   }, []);
-
-  const categories = ["Tous", ...new Set(portfolioItems.map(item => item.category))];
-  const filteredPortfolio = selectedCategory === "Tous"
-    ? portfolioItems
-    : portfolioItems.filter(item => item.category === selectedCategory);
 
   const heroVideo = (
     <video
@@ -490,53 +485,9 @@ const HomePage = () => {
       <section id="portfolio" className="section-pad" data-testid="portfolio-section">
         <div className="max-w-7xl mx-auto px-6">
           <SectionHeader index="05" overline="Réalisations" title="Mon Travail" subtitle="Une sélection de projets qui illustrent mon savoir-faire." align="center" />
-
-          <motion.div
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewport}
-            className="flex flex-wrap justify-center gap-2 my-10"
-          >
-            {categories.map(category => (
-              <motion.button
-                key={category}
-                variants={fadeUp}
-                onClick={() => setSelectedCategory(category)}
-                className={`filter-btn ${selectedCategory === category ? "active" : ""}`}
-                data-testid={`filter-${category}`}
-              >
-                {category}
-              </motion.button>
-            ))}
-          </motion.div>
-
-          <motion.div
-            key={selectedCategory}
-            variants={stagger}
-            initial="hidden"
-            whileInView="visible"
-            viewport={viewport}
-            className="portfolio-bento-grid"
-          >
-            {filteredPortfolio.map((item, index) => (
-              <motion.div
-                key={item.id}
-                variants={fadeUp}
-                className={`portfolio-bento-item ${index === 0 ? "portfolio-bento-large" : ""}`}
-                data-testid={`portfolio-item-${item.id}`}
-              >
-                <div className="portfolio-bento-image-wrapper">
-                  <img src={item.image} alt={item.title} className="portfolio-bento-image" />
-                  <div className="portfolio-bento-overlay">
-                    <span className="category-tag">{item.category}</span>
-                    <h3>{item.title}</h3>
-                    <p>{item.description}</p>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+          <div className="mt-16">
+            <Portfolio />
+          </div>
         </div>
       </section>
 

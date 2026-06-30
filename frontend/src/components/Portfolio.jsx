@@ -1,0 +1,152 @@
+import React from "react";
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+
+const EASE = [0.22, 1, 0.36, 1];
+const fadeUp = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.7, ease: EASE } }
+};
+const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } }
+};
+const viewport = { once: true, margin: "-80px" };
+
+// NOTE: placeholders — à remplacer par les vrais fichiers (vignettes + PDF) de l'utilisateur.
+export const portfolioCategories = [
+  {
+    id: "chartes",
+    overline: "Identité de marque",
+    title: "Chartes Graphiques",
+    clickable: true,
+    cols: 4,
+    items: [
+      { title: "Ariyah", image: "https://images.unsplash.com/photo-1781324121777-4d776675bad8?w=600&q=80", pdf: "#" },
+      { title: "ISBM Auto", image: "https://images.unsplash.com/photo-1781312862738-0d67698ee949?w=600&q=80", pdf: "#" },
+      { title: "Valloop", image: "https://images.unsplash.com/photo-1781308685650-691f7ab9c53c?w=600&q=80", pdf: "#" },
+      { title: "Sustainable Construction Solutions", image: "https://images.unsplash.com/photo-1781312814986-1a907b513059?w=600&q=80", pdf: "#" }
+    ]
+  },
+  {
+    id: "restaurant",
+    overline: "Cartes & menus",
+    title: "Restaurant",
+    clickable: false,
+    cols: 3,
+    items: [
+      { image: "https://images.unsplash.com/photo-1710732652617-264d6f860546?w=800&q=80" },
+      { image: "https://images.unsplash.com/photo-1731412235213-678ada5cd36b?w=800&q=80" },
+      { image: "https://images.unsplash.com/photo-1557499305-bd68d0ad468d?w=800&q=80" }
+    ]
+  },
+  {
+    id: "baches",
+    overline: "Grand format",
+    title: "Bâches",
+    clickable: false,
+    cols: 2,
+    items: [
+      { image: "https://images.unsplash.com/photo-1781624415293-38653d7d988c?w=900&q=80" },
+      { image: "https://images.unsplash.com/photo-1513757378314-e46255f6ed16?w=900&q=80" }
+    ]
+  },
+  {
+    id: "kakemono",
+    overline: "Stands & événements",
+    title: "Kakemono",
+    clickable: false,
+    cols: 3,
+    items: [
+      { image: "https://images.unsplash.com/photo-1617355405361-29f0f0a3d737?w=600&q=80" },
+      { image: "https://images.unsplash.com/photo-1628406690081-9755572fcd77?w=600&q=80" },
+      { image: "https://images.unsplash.com/photo-1645703266067-6770e98b5c58?w=600&q=80" }
+    ]
+  },
+  {
+    id: "papeterie",
+    overline: "Print",
+    title: "Papeterie",
+    clickable: false,
+    cols: 3,
+    items: [
+      { image: "https://images.unsplash.com/photo-1655892802496-9b1d61b8910f?w=700&q=80" },
+      { image: "https://images.unsplash.com/photo-1778567148288-233997494476?w=700&q=80" },
+      { image: "https://images.unsplash.com/photo-1763705857736-2b4f16a33758?w=700&q=80" }
+    ]
+  }
+];
+
+const isVideo = (src = "") => /\.(mp4|mov|webm)$/i.test(src);
+
+const MediaThumb = ({ item }) => {
+  const src = item.image || item.video;
+  if (isVideo(src)) {
+    return (
+      <video
+        className="pf-media"
+        src={src}
+        muted
+        loop
+        autoPlay
+        playsInline
+        preload="metadata"
+      />
+    );
+  }
+  return <img className="pf-media" src={src} alt={item.title || ""} loading="lazy" />;
+};
+
+export const Portfolio = () => {
+  return (
+    <div className="pf-categories">
+      {portfolioCategories.map((cat) => (
+        <motion.div
+          key={cat.id}
+          variants={stagger}
+          initial="hidden"
+          whileInView="visible"
+          viewport={viewport}
+          className="pf-category"
+          data-testid={`portfolio-category-${cat.id}`}
+        >
+          <motion.div variants={fadeUp} className="pf-category-head">
+            <span className="section-overline">{cat.overline}</span>
+            <h3 className="pf-category-title">{cat.title}</h3>
+          </motion.div>
+
+          <div className={`pf-grid pf-grid-${cat.cols}`}>
+            {cat.items.map((item, i) => (
+              <motion.div
+                key={i}
+                variants={fadeUp}
+                className={`pf-card ${cat.clickable ? "pf-card-link" : ""}`}
+                data-testid={`portfolio-${cat.id}-item-${i}`}
+              >
+                {cat.clickable ? (
+                  <a
+                    href={item.pdf}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pf-card-inner"
+                    data-testid={`portfolio-${cat.id}-link-${i}`}
+                  >
+                    <MediaThumb item={item} />
+                    <div className="pf-card-overlay">
+                      <span className="pf-card-title">{item.title}</span>
+                      <ArrowUpRight size={18} className="pf-card-icon" />
+                    </div>
+                  </a>
+                ) : (
+                  <div className="pf-card-inner">
+                    <MediaThumb item={item} />
+                  </div>
+                )}
+              </motion.div>
+            ))}
+          </div>
+        </motion.div>
+      ))}
+    </div>
+  );
+};
